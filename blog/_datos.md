@@ -46,7 +46,7 @@ se actualiza esta ficha primero.
 
 ## INAC · feb 2025 – feb 2026
 - Gerente / Líder de Proyectos de Infraestructura Tecnológica (aviación civil, Venezuela).
-- Red RUTA: 27 aeropuertos y 36 sedes; operación crítica 24/7 y control de tráfico aéreo;
+- Atendía 42 localidades: 29 aeropuertos y 13 más (CIAC, torres de control). Antes decía "27 aeropuertos y 36 sedes"; Favio corrigió la cifra el 7 dic 2026. Red RUTA; operación crítica 24/7 y control de tráfico aéreo;
   proveedores CANTV, Digitel y enlaces satelitales.
 - 3 áreas a la vez (Redes, Soporte Técnico, Centro de Datos), ~29 personas.
 - GLPI como ITSM: 1.256 incidencias en 3 meses. MTTR de 15 minutos.
@@ -57,7 +57,7 @@ se actualiza esta ficha primero.
 
 ## MedicPC · 2017 – 2024
 - Fundador / Director de Proyectos. Automatización y control de líneas industriales.
-- 7 años al frente; 8 líneas de producción; 6 clientes industriales; 5 ingenieros.
+- 7 años al frente; 8 líneas de producción; 6 clientes industriales; ~7 ingenieros directos y ~10 personas indirectas (mecánicos del cliente).
 - Inyección de plástico, metalmecánica CNC, agricultura. Clientes: Siemens, Industrias Taime, Phase II.
 - Planes de trabajo y cronograma; equipo multidisciplinario; rescate de proyectos que venían fallando.
 - Diseñó la identidad de la marca (el logo del condensador de flujos).

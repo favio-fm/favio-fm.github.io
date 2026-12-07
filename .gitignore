@@ -5,3 +5,5 @@ _antes/
 banner/
 tools/*.log
 tools/*.out
+_perfil/
+_qa/
