@@ -157,6 +157,7 @@ def sub1(doc, old, new, log, what):
 # Si alguno ya no aparece en index.html, el log lo avisa.
 EN_LITERALS = [
     ('aria-label="Principal"', 'aria-label="Main"'),
+    ('aria-label="Secciones"', 'aria-label="Sections"'),
     ('aria-label="Cambiar tema claro/oscuro"', 'aria-label="Toggle light/dark theme"'),
     ('aria-label="Casos"', 'aria-label="Cases"'),
     ('aria-roledescription="juego" aria-label="Oficina: lleva a Favio a conversar con el equipo"',

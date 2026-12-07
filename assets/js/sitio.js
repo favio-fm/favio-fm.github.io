@@ -65,7 +65,13 @@
     if (!tabs.length) return;
     var order = tabs.map(function (t) { return t.getAttribute("data-case"); });
     var cur = (tabs.filter(function (t) { return t.classList.contains("is-act"); })[0] || tabs[0]).getAttribute("data-case");
-    var auto = !reduce, seen = false, timer = 0;
+    // en móvil los casos son tarjetas apiladas (CSS): rotar no tiene sentido y movería la página
+    var auto = !reduce && !matchMedia("(max-width: 720px)").matches, seen = false, timer = 0;
+    if (matchMedia("(max-width: 720px)").matches) {
+      // sin pestañas visibles, los paneles dejan de ser tabpanel para el lector de pantalla
+      $$("#casos .panel").forEach(function (p) { p.removeAttribute("role"); p.removeAttribute("aria-labelledby"); p.hidden = false; });
+      return;
+    }
 
     function pick(k, focus) {
       cur = k;
