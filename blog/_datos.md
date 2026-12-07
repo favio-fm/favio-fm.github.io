@@ -58,7 +58,7 @@ se actualiza esta ficha primero.
 ## MedicPC · 2017 – 2024
 - Fundador / Director de Proyectos. Automatización y control de líneas industriales.
 - 7 años al frente; 8 líneas de producción; 6 clientes industriales; ~7 ingenieros directos y ~10 personas indirectas (mecánicos del cliente).
-- Inyección de plástico, metalmecánica CNC, agricultura. Clientes: Siemens, Industrias Taime, Phase II.
+- Inyección de plástico, metalmecánica CNC, agricultura. Clientes: Siemens, Phase II y otros (Favio pidió no nombrar a Industrias Taime en el sitio).
 - Planes de trabajo y cronograma; equipo multidisciplinario; rescate de proyectos que venían fallando.
 - Diseñó la identidad de la marca (el logo del condensador de flujos).
 
