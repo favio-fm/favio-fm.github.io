@@ -1,0 +1,7 @@
+tools/build-en.log
+tools/build-blog.log
+_preview/
+_antes/
+banner/
+tools/*.log
+tools/*.out

@@ -1,0 +1,32 @@
+{
+  "viewBox": "257.72 237.71 193.22 193.22",
+  "centro": [
+    354.33,
+    334.32
+  ],
+  "radio_anillo": 91.61,
+  "radio_nodo": 12.32,
+  "nodos": [
+    [
+      311.01,
+      307.63
+    ],
+    [
+      397.65,
+      307.63
+    ],
+    [
+      354.33,
+      384.88
+    ]
+  ],
+  "hub": [
+    354.33,
+    340.13
+  ],
+  "proporcion_nodo_anillo": 7.44,
+  "area_respeto_u": 24.64,
+  "area_respeto_pct_diametro": 13.4,
+  "trazo_grande_pct": 7.1,
+  "trazo_refuerzo_pct": 7.64
+}

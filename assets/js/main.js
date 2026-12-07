@@ -12,11 +12,11 @@
   var onLangChange = []; // callbacks a re-ejecutar cuando cambia el idioma (p.ej. re-teclear el hero)
 
   /* ---------- Idioma ---------- */
+  // Cada idioma tiene su URL (/ y /en/) con el texto ya escrito en el HTML, para que
+  // buscadores y LLM lean las dos versiones. El idioma lo manda la página, no el navegador.
   function detectInitialLang() {
-    var saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && SUPPORTED.indexOf(saved) !== -1) return saved;
-    var nav = (navigator.language || "es").slice(0, 2).toLowerCase();
-    return SUPPORTED.indexOf(nav) !== -1 ? nav : "es";
+    var lang = (document.documentElement.getAttribute("lang") || "es").slice(0, 2);
+    return SUPPORTED.indexOf(lang) !== -1 ? lang : "es";
   }
 
   function applyLang(lang) {
@@ -51,11 +51,10 @@
   function setupLangToggle() {
     var toggle = document.getElementById("langToggle");
     if (!toggle) return;
+    // Los enlaces navegan solos a la otra URL; aquí solo se recuerda la elección.
     toggle.addEventListener("click", function (e) {
       var opt = e.target.closest(".lang-toggle__opt");
-      var current = document.documentElement.getAttribute("lang") || "es";
-      var next = opt ? opt.getAttribute("data-lang") : (current === "es" ? "en" : "es");
-      applyLang(next);
+      if (opt) { try { localStorage.setItem(STORAGE_KEY, opt.getAttribute("data-lang")); } catch (err) {} }
     });
   }
 
@@ -106,15 +105,9 @@
     var suffix = el.getAttribute("data-suffix") || "";
     var thousands = el.getAttribute("data-thousands") === "true";
     var fmt = function (n) { return prefix + (thousands ? n.toLocaleString("es-ES") : String(n)) + suffix; };
-    if (reduceMotion) { el.textContent = fmt(target); return; }
-    var dur = 1100, start = null;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      el.textContent = fmt(Math.round((1 - Math.pow(1 - p, 3)) * target));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
+    // Sin conteo animado: en tránsito mostraba cifras que no son reales (p. ej. "14 sedes").
+    // La entrada la da el revelado de la tarjeta; el número aparece ya correcto.
+    el.textContent = fmt(target);
   }
 
   /* ---------- Reveal ---------- */
@@ -311,7 +304,10 @@
     inner.textContent = words[i] || inner.textContent;
     if (termMsg) termMsg.textContent = msgs()[i] || termMsg.textContent;
 
-    if (reduceMotion || words.length < 2) {
+    // El título puede quedar fijo (una sola palabra) y la terminal seguir rotando:
+    // el rol no se negocia; lo que rota es cómo se trabaja.
+    var cycleTitle = words.length > 1;
+    if (reduceMotion || (!cycleTitle && msgs().length < 2)) {
       // Sin animación: solo re-pintar el mensaje si cambia el idioma
       onLangChange.push(function () { if (termMsg) termMsg.textContent = msgs()[i] || ""; });
       return;
@@ -321,7 +317,11 @@
     onLangChange.push(function () { clearType(); typeMsg(msgs()[i] || ""); });
 
     setInterval(function () {
-      i = (i + 1) % words.length;
+      i = (i + 1) % Math.max(words.length, msgs().length);
+      // Terminal: borrar y teclear el nuevo mensaje
+      clearType();
+      eraseMsg(function () { typeMsg(msgs()[i]); });
+      if (!cycleTitle) return;
       // Título: revelado con máscara (sale hacia arriba, entra desde abajo)
       inner.classList.add("is-out");
       setTimeout(function () {
@@ -333,9 +333,6 @@
         inner.style.transition = "";
         inner.style.transform = "";
       }, 420);
-      // Terminal: borrar y teclear el nuevo mensaje
-      clearType();
-      eraseMsg(function () { typeMsg(msgs()[i]); });
     }, 4000);
   }
 

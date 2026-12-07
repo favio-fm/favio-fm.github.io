@@ -1,0 +1,262 @@
+<title>Firma de correo favio·fm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f6f2ea;
+  --surface: #ffffff;
+  --surface-2: #faf6ee;
+  --line: #e8e1d3;
+  --line-2: #d8cdb8;
+  --text: #222222;
+  --soft: #4a4a4a;
+  --dim: #726d63;
+  --accent: #c48e47;
+  --accent-ink: #976423;
+  --accent-tint: #f4e8d4;
+  --ok: #2f6b3f;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --shadow: 0 20px 50px -30px rgba(80,60,20,.28);
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f1f22; --bg-alt: #1f1f22; --surface: #26262a; --surface-2: #2b2b30;
+    --line: rgba(255,255,255,.12); --line-2: rgba(255,255,255,.22);
+    --text: #f5f4f1; --soft: #cfc9bd; --dim: #97928a;
+    --accent: #d8b06a; --accent-ink: #d8b06a; --accent-tint: rgba(216,176,106,.14);
+    --ok: #7cc48d;
+    --shadow: 0 20px 50px -30px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1f1f22; --bg-alt: #1f1f22; --surface: #26262a; --surface-2: #2b2b30;
+  --line: rgba(255,255,255,.12); --line-2: rgba(255,255,255,.22);
+  --text: #f5f4f1; --soft: #cfc9bd; --dim: #97928a;
+  --accent: #d8b06a; --accent-ink: #d8b06a; --accent-tint: rgba(216,176,106,.14);
+  --ok: #7cc48d;
+  --shadow: 0 20px 50px -30px rgba(0,0,0,.6);
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  margin: 0; padding: clamp(28px, 6vw, 64px) clamp(20px, 5vw, 40px) 80px;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 660px; margin: 0 auto; }
+h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(27px, 4.5vw, 36px); letter-spacing: -.03em;
+  line-height: 1.1; margin: 14px 0 12px;
+}
+h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 17px;
+  letter-spacing: -.015em; margin: 38px 0 10px;
+}
+p { margin: 0 0 12px; max-width: 62ch; }
+.kicker {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent-ink); margin: 0;
+}
+.bar {
+  width: 54px; height: 4px; border-radius: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+  animation: draw .7s cubic-bezier(.22,.61,.36,1) .1s forwards;
+}
+@keyframes draw { to { transform: scaleX(1); } }
+
+/* el lienzo del correo es siempre claro: la muestra se enseña tal cual llega */
+.canvas {
+  background: #ffffff; border: 1px solid var(--line-2);
+  border-radius: 12px; padding: 26px 28px;
+  box-shadow: var(--shadow); margin: 16px 0 14px;
+  overflow-x: auto;
+}
+.canvas__tag {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--dim); margin-bottom: 14px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 4px; }
+button {
+  font-family: var(--font-mono); font-size: 12.5px;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  background: var(--surface); color: var(--accent-ink);
+  padding: 9px 18px; cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+button:hover { border-color: var(--accent); background: var(--accent-tint); }
+button.primary { background: var(--accent-tint); border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.said { font-family: var(--font-mono); font-size: 12px; color: var(--ok); }
+
+ol { padding-left: 20px; max-width: 62ch; margin: 8px 0 0; }
+ol li { margin-bottom: 6px; }
+ol li::marker { color: var(--accent-ink); font-family: var(--font-mono); font-size: 13px; }
+code {
+  font-family: var(--font-mono); font-size: 13px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 5px; padding: 1px 5px;
+}
+pre {
+  font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6;
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px; overflow-x: auto; margin: 12px 0;
+  color: var(--text);
+}
+.note {
+  border-left: 3px solid var(--accent); padding-left: 18px;
+  color: var(--soft); font-size: 15px; margin: 18px 0; max-width: 62ch;
+}
+.foot {
+  margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 11px; color: var(--dim);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar { animation: none; transform: scaleX(1); }
+  * { transition-duration: .01ms !important; }
+}
+</style>
+
+<div class="page">
+  <div class="bar"></div>
+  <p class="kicker">Manual de marca · Parte 08.4</p>
+  <h1>Firma de correo</h1>
+  <p>Sin imágenes y sin fuentes web, a propósito: Gmail bloquea los SVG y descarta las tipografías cargadas, y las imágenes remotas quedan ocultas hasta que quien recibe las acepta. La <strong>barrita</strong> hace de marca gráfica con una celda de tabla, así que llega igual a todos los clientes.</p>
+
+  <h2>Cómo se ve</h2>
+  <div class="canvas">
+    <div class="canvas__tag">Vista previa · sobre fondo de correo</div>
+    <div id="firma">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+        <tr>
+          <td style="padding:0 0 10px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr><td width="54" height="4" style="width:54px;height:4px;background-color:#c48e47;font-size:0;line-height:0;mso-line-height-rule:exactly;">&nbsp;</td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:0 0 1px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:22px;font-weight:700;letter-spacing:-0.3px;color:#222222;">Favio Fernández</td>
+        </tr>
+        <tr>
+          <td style="padding:0 0 6px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:18px;color:#4a4a4a;">Product Manager</td>
+        </tr>
+        <tr>
+          <td style="padding:0 0 11px 0;font-family:Consolas,'SF Mono','Roboto Mono','Courier New',monospace;font-size:11px;line-height:16px;color:#976423;">// define, diseña y entrega producto</td>
+        </tr>
+        <tr>
+          <td style="padding:0 0 10px 0;font-size:0;line-height:0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr><td width="300" height="1" style="width:300px;height:1px;background-color:#e8e1d3;font-size:0;line-height:0;mso-line-height-rule:exactly;">&nbsp;</td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:20px;color:#726d63;">
+            <a href="mailto:favio.afm@gmail.com" style="color:#976423;text-decoration:none;">favio.afm@gmail.com</a><span style="color:#d8cdb8;">&nbsp;·&nbsp;</span><a href="https://wa.me/584125882661" style="color:#976423;text-decoration:none;">+58 412 588 2661</a><br /><a href="https://daevrom.github.io/faviofm" style="color:#976423;text-decoration:none;">daevrom.github.io/faviofm</a><span style="color:#d8cdb8;">&nbsp;·&nbsp;</span><a href="https://www.linkedin.com/in/favio-fm" style="color:#976423;text-decoration:none;">LinkedIn&nbsp;&#8599;</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="copiar" type="button">Copiar firma</button>
+    <button id="copiar-texto" type="button">Copiar versión en texto</button>
+    <span class="said" id="aviso"></span>
+  </div>
+
+  <h2>Instalarla</h2>
+  <p><strong>Gmail</strong> — no acepta pegar código, hay que pegar la firma ya formateada.</p>
+  <ol>
+    <li>Pulsá <em>Copiar firma</em> aquí arriba.</li>
+    <li>En Gmail: <code>Configuración</code> → <code>Ver todos los ajustes</code> → pestaña <code>General</code> → <code>Firma</code>.</li>
+    <li>Creá una firma nueva y pegá con <code>Ctrl+V</code> (<code>Cmd+V</code> en Mac).</li>
+    <li>Abajo, en <em>Valores predeterminados</em>, asignala a correos nuevos y a respuestas.</li>
+    <li>Guardá los cambios al final de la página.</li>
+  </ol>
+
+  <p style="margin-top:18px"><strong>Outlook (escritorio y web)</strong> — mismo procedimiento: <code>Configuración</code> → <code>Correo</code> → <code>Redactar y responder</code>, y pegar.</p>
+  <p><strong>Apple Mail</strong> — <code>Ajustes</code> → <code>Firmas</code>. Importante: desmarcá <em>«Usar siempre la tipografía predeterminada»</em>, o descarta el formato.</p>
+
+  <div class="note">Si un cliente se resiste a pegar con formato, abrí <code>firma.html</code> en el navegador, seleccioná la firma con el ratón y copiala desde ahí. Pegar el <em>código</em> en el campo de firma no funciona en ningún cliente.</div>
+
+  <h2>Versión en texto plano</h2>
+  <p>Para clientes que no aceptan HTML, listas de correo y respuestas automáticas.</p>
+<pre id="texto">Favio Fernández
+Product Manager
+// define, diseña y entrega producto
+
+favio.afm@gmail.com · +58 412 588 2661
+daevrom.github.io/faviofm · linkedin.com/in/favio-fm</pre>
+
+  <h2>Qué no lleva, y por qué</h2>
+  <ol>
+    <li><strong>Sin logo en imagen.</strong> Gmail bloquea SVG, y un PNG remoto queda oculto hasta que el receptor acepta las imágenes: la marca desaparecería justo en el primer correo a alguien que no te conoce.</li>
+    <li><strong>Sin fuentes de marca.</strong> Space Grotesk no sobrevive al correo. Se aplica la cadena de degradación del manual: tipografía del sistema, conservando el tracking negativo del nombre.</li>
+    <li><strong>Sin frases de cortesía ni avisos legales.</strong> La voz de la marca no usa relleno, y un descargo de responsabilidad de seis líneas en una firma personal es exactamente eso.</li>
+    <li><strong>Sin redes sueltas.</strong> Solo LinkedIn, que es donde está la prueba social.</li>
+  </ol>
+
+  <div class="foot">favio·fm · firma de correo · derivada del manual de marca</div>
+</div>
+
+<script>
+(function () {
+  var aviso = document.getElementById('aviso');
+  var t = null;
+  function decir(msg) {
+    aviso.textContent = msg;
+    clearTimeout(t);
+    t = setTimeout(function () { aviso.textContent = ''; }, 3200);
+  }
+
+  function seleccionarYCopiar(nodo) {
+    var sel = window.getSelection();
+    var rango = document.createRange();
+    rango.selectNodeContents(nodo);
+    sel.removeAllRanges();
+    sel.addRange(rango);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    sel.removeAllRanges();
+    return ok;
+  }
+
+  document.getElementById('copiar').addEventListener('click', function () {
+    var nodo = document.getElementById('firma');
+    var html = nodo.innerHTML;
+    var texto = document.getElementById('texto').textContent;
+
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([texto], { type: 'text/plain' })
+      })]).then(function () {
+        decir('Copiada con formato. Pegala en tu cliente de correo.');
+      }).catch(function () {
+        decir(seleccionarYCopiar(nodo) ? 'Copiada con formato.' : 'No se pudo copiar: seleccionala a mano.');
+      });
+    } else {
+      decir(seleccionarYCopiar(nodo) ? 'Copiada con formato.' : 'No se pudo copiar: seleccionala a mano.');
+    }
+  });
+
+  document.getElementById('copiar-texto').addEventListener('click', function () {
+    var texto = document.getElementById('texto').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto)
+        .then(function () { decir('Versión en texto copiada.'); })
+        .catch(function () { decir(seleccionarYCopiar(document.getElementById('texto')) ? 'Copiada.' : 'No se pudo copiar.'); });
+    } else {
+      decir(seleccionarYCopiar(document.getElementById('texto')) ? 'Copiada.' : 'No se pudo copiar.');
+    }
+  });
+})();
+</script>

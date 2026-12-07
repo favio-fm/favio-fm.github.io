@@ -1,0 +1,40 @@
+# Favio Fernández · Product Manager
+
+> Product Manager & Product Designer (UX/UI) en SaaS B2B para LATAM, con base en ingeniería electrónica y más de 9 años liderando proyectos (desde 2017). Define el producto, diseña la experiencia y lo lleva a producción con el equipo. Venezuela; disponible en remoto (LATAM), híbrido o presencial. Español nativo, inglés B1.
+
+Product Manager & Product Designer (UX/UI) in B2B SaaS for LATAM, with an electronics engineering background and 9+ years leading projects (since 2017). Based in Venezuela; open to remote (LATAM), hybrid or on-site.
+
+## Perfil
+
+- [Sitio en español](https://faviofm.com/): casos, trayectoria y contacto.
+- [Site in English](https://faviofm.com/en/): case studies, career and contact.
+- [CV en español (PDF)](https://faviofm.com/assets/cv/CV_FavioFernandez.pdf)
+- [CV in English (PDF)](https://faviofm.com/assets/cv/CV_FavioFernandez_EN.pdf)
+- [LinkedIn](https://www.linkedin.com/in/favio-fm/)
+- Contacto: contacto@faviofm.com
+
+## Casos
+
+- [SUMMA · ERP escolar para 5 roles](https://faviofm.com/casos/summa/) ([English](https://faviofm.com/en/casos/summa/)): piloto con 2 colegios, ~1.000 usuarios y 7 módulos.
+- [Glik · un solo backend para todas las apps](https://faviofm.com/casos/glik/) ([English](https://faviofm.com/en/casos/glik/)): ~40% menos costo.
+- [MedicPC · empresa de automatización industrial](https://faviofm.com/casos/medicpc/) ([English](https://faviofm.com/en/casos/medicpc/)): 7 años, 8 líneas de producción, 6 clientes.
+- [INAC · red RUTA](https://faviofm.com/casos/inac/) ([English](https://faviofm.com/en/casos/inac/)): 27 aeropuertos y 36 sedes, MTTR de 15 minutos.
+
+## Experiencia
+
+- Andrómeda Ventures · Product Owner (consultor externo), sep. 2026 – hoy: plataforma B2B de mensajería (API SMS y portal de autogestión). Escribió el plan estratégico 2027 de producto y marketing, aprobado por la dirección; 64 historias en 9 features; creación de campañas en 7 toques frente a ~20.
+- SUMMA · Project Manager & Product Designer (UX/UI), abr. 2026 – hoy: ERP escolar K-12 en piloto con 2 colegios, ~1.000 usuarios y 7 módulos entregados.
+- Glik · Líder de Proyectos / Consultor de Producto, mar. – may. 2026: rediseño de arquitectura (Flutter, PWA y POS sobre un solo BFF) que bajó ~40% el costo del proyecto (~USD 50k → ~USD 30k).
+- INAC (Instituto Nacional de Aeronáutica Civil) · Gerente / Líder de Proyectos de Infraestructura Tecnológica, feb. 2025 – feb. 2026: operación crítica 24/7 en 27 aeropuertos y 36 sedes, ~29 personas en 3 áreas, MTTR de 15 minutos con GLPI, ~30% de optimización presupuestaria.
+- Grupo Multiromanas · Director de Marketing / Coordinador de Proyectos Digitales, 2024 – 2025.
+- MedicPC · Fundador / Director de Proyectos, 2017 – 2024: empresa de automatización industrial; 8 actualizaciones de líneas de producción para 6 clientes.
+- UNETRANS · Profesor Universitario de Electrónica, 2018 – 2023.
+
+## Competencias
+
+Product discovery · Roadmap y priorización (RICE) · User story mapping · Métricas de producto (HEART) · UX/UI y Figma · Desarrollo asistido por IA (Claude Code, Codex, Gemini) · Arquitectura BFF y APIs · Agile, Scrum y Kanban · ITSM (GLPI).
+
+## Formación
+
+- Maestría en Ingeniería Eléctrica y Electrónica · Universidad Simón Bolívar (carga académica completada).
+- Ingeniería Electrónica · IUT Dr. Federico Rivero Palacios.

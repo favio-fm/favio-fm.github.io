@@ -1,0 +1,1124 @@
+<title>Manual de marca favio·fm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   Manual de marca favio·fm
+   Construido con los tokens de la propia marca (tokens.css).
+   Los valores NO se transcriben: se heredan del sistema.
+   ============================================================ */
+
+/* ---------- tokens: paleta clara completa ---------- */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f6f2ea;
+  --surface: #ffffff;
+  --surface-2: #faf6ee;
+  --line: #e8e1d3;
+  --line-2: #d8cdb8;
+  --text: #222222;
+  --soft: #4a4a4a;
+  --dim: #726d63;
+  --accent: #c48e47;
+  --accent-ink: #976423;
+  --accent-tint: #f4e8d4;
+  --accent-hi: #f0d8a8;
+
+  --ok: #2f6b3f;
+  --warn: #8a5a12;
+  --bad: #9b2c2c;
+  --ok-tint: rgba(47,107,63,.10);
+  --warn-tint: rgba(138,90,18,.12);
+  --bad-tint: rgba(155,44,44,.09);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius: 12px;
+  --radius-lg: 18px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --shadow: 0 20px 50px -30px rgba(80,60,20,.28);
+  --rail: 268px;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f1f22;
+    --bg-alt: #1f1f22;
+    --surface: #26262a;
+    --surface-2: #2b2b30;
+    --line: rgba(255,255,255,.12);
+    --line-2: rgba(255,255,255,.22);
+    --text: #f5f4f1;
+    --soft: #cfc9bd;
+    --dim: #97928a;
+    --accent: #d8b06a;
+    --accent-ink: #d8b06a;
+    --accent-tint: rgba(216,176,106,.14);
+    --accent-hi: #f6e6bf;
+    --ok: #7cc48d;
+    --warn: #e0b45f;
+    --bad: #e08585;
+    --ok-tint: rgba(124,196,141,.13);
+    --warn-tint: rgba(224,180,95,.13);
+    --bad-tint: rgba(224,133,133,.12);
+    --shadow: 0 20px 50px -30px rgba(0,0,0,.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1f1f22;
+  --bg-alt: #1f1f22;
+  --surface: #26262a;
+  --surface-2: #2b2b30;
+  --line: rgba(255,255,255,.12);
+  --line-2: rgba(255,255,255,.22);
+  --text: #f5f4f1;
+  --soft: #cfc9bd;
+  --dim: #97928a;
+  --accent: #d8b06a;
+  --accent-ink: #d8b06a;
+  --accent-tint: rgba(216,176,106,.14);
+  --accent-hi: #f6e6bf;
+  --ok: #7cc48d;
+  --warn: #e0b45f;
+  --bad: #e08585;
+  --ok-tint: rgba(124,196,141,.13);
+  --warn-tint: rgba(224,180,95,.13);
+  --bad-tint: rgba(224,133,133,.12);
+  --shadow: 0 20px 50px -30px rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+code, .mono { font-family: var(--font-mono); }
+
+/* ---------- estructura ---------- */
+.shell { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: 0; }
+
+.rail {
+  position: sticky; top: 0; align-self: start;
+  height: 100vh; overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: var(--bg-alt);
+  padding: 26px 20px 40px;
+}
+.rail__brand { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+.rail__brand svg { width: 22px; height: 22px; flex: none; }
+.rail__wordmark {
+  font-family: var(--font-display); font-weight: 700;
+  letter-spacing: -.045em; font-size: 17px; color: var(--text);
+}
+.rail__wordmark i { font-style: normal; color: var(--accent-ink); }
+.rail__sub {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--dim); margin-bottom: 22px;
+}
+.rail nav { display: flex; flex-direction: column; gap: 1px; }
+.rail nav a {
+  display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: baseline;
+  padding: 5px 8px; border-radius: 7px;
+  font-size: 13.5px; color: var(--soft); text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.rail nav a:hover { background: var(--accent-tint); color: var(--text); }
+.rail nav a b { font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--accent-ink); }
+.rail nav .grp {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--dim);
+  margin: 18px 0 5px 8px;
+}
+
+.main { min-width: 0; padding: 0 0 100px; }
+.wrap { max-width: 780px; padding: 0 clamp(20px, 5vw, 56px); }
+
+/* ---------- cabecera ---------- */
+.masthead {
+  border-bottom: 1px solid var(--line);
+  padding: clamp(44px, 7vw, 80px) 0 clamp(32px, 5vw, 52px);
+  margin-bottom: 8px;
+}
+.masthead h1 {
+  font-size: clamp(38px, 6vw, 62px); font-weight: 700;
+  letter-spacing: -.035em; line-height: 1.02; margin-bottom: 18px;
+}
+.masthead .lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--soft); max-width: 62ch; }
+.masthead .meta {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px;
+}
+
+/* la barrita: firma del sistema. Se dibuja al cargar. */
+.bar {
+  width: 54px; height: 4px; border-radius: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+  animation: draw .7s var(--ease) .15s forwards;
+}
+@keyframes draw { to { transform: scaleX(1); } }
+
+/* ---------- secciones ---------- */
+section { padding: clamp(40px, 6vw, 68px) 0 0; scroll-margin-top: 20px; }
+.kicker {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent-ink);
+  margin: 14px 0 10px;
+}
+h2 {
+  font-size: clamp(25px, 3.4vw, 34px); font-weight: 700;
+  letter-spacing: -.025em; line-height: 1.12; margin-bottom: 14px;
+}
+h3 {
+  font-size: 18px; font-weight: 600; letter-spacing: -.015em;
+  margin: 34px 0 10px;
+}
+h4 {
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
+  margin: 26px 0 9px;
+}
+section p + p { margin-top: 13px; }
+section > .wrap > p, .wrap > p { max-width: 68ch; }
+
+/* ---------- piezas ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  padding: 4px 12px; background: var(--bg);
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-ink);
+}
+.rule-ok, .rule-no {
+  border-left: 3px solid var(--ok); padding: 11px 0 11px 16px;
+  background: var(--ok-tint); border-radius: 0 8px 8px 0; margin: 12px 0;
+}
+.rule-no { border-left-color: var(--bad); background: var(--bad-tint); }
+.rule-ok b, .rule-no b {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em;
+  text-transform: uppercase; display: block; margin-bottom: 3px;
+}
+.rule-ok b { color: var(--ok); }
+.rule-no b { color: var(--bad); }
+
+.note {
+  border-left: 3px solid var(--accent); padding-left: 18px;
+  color: var(--soft); margin: 18px 0; font-size: 15.5px;
+}
+.quote {
+  font-family: var(--font-display); font-size: 19px; font-weight: 500;
+  letter-spacing: -.015em; line-height: 1.4; color: var(--text);
+  border-left: 3px solid var(--accent); padding-left: 18px; margin: 16px 0;
+}
+.quote cite {
+  display: block; font-family: var(--font-mono); font-size: 10.5px;
+  font-style: normal; letter-spacing: .08em; color: var(--dim); margin-top: 7px;
+}
+
+ul.arrows { list-style: none; padding: 0; margin: 12px 0; max-width: 68ch; }
+ul.arrows li { padding-left: 24px; position: relative; margin-bottom: 7px; }
+ul.arrows li::before {
+  content: "→"; position: absolute; left: 0; color: var(--accent-ink);
+  font-family: var(--font-mono);
+}
+
+.scroller { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 460px; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--dim); font-weight: 500;
+}
+td.num { font-variant-numeric: tabular-nums; }
+td code, th code { font-size: 12.5px; }
+
+.pill {
+  display: inline-block; border-radius: 999px; padding: 1px 9px;
+  font-family: var(--font-mono); font-size: 10.5px; white-space: nowrap;
+}
+.pill.ok { background: var(--ok-tint); color: var(--ok); }
+.pill.warn { background: var(--warn-tint); color: var(--warn); }
+.pill.bad { background: var(--bad-tint); color: var(--bad); }
+
+/* ---------- muestras de color ---------- */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+.sw { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.sw__chip { height: 54px; }
+.sw__body { padding: 9px 11px 11px; }
+.sw__tok { font-family: var(--font-mono); font-size: 11.5px; color: var(--text); }
+.sw__hex { font-family: var(--font-mono); font-size: 10.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.sw__role { font-size: 11.5px; color: var(--soft); margin-top: 4px; line-height: 1.4; }
+
+/* ---------- especímenes ---------- */
+.spec {
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--surface-2); padding: 22px; margin: 16px 0;
+}
+.spec--plain { background: var(--surface); }
+.spec__cap {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--dim); margin-top: 14px;
+}
+.row { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-end; }
+
+.lockup { display: inline-flex; align-items: center; gap: 7px; }
+.lockup svg { flex: none; }
+.lockup span {
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -.045em; color: var(--text);
+}
+.lockup i { font-style: normal; color: var(--accent-ink); }
+
+.dont { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; margin: 16px 0; }
+.dont figure {
+  margin: 0; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); padding: 14px; text-align: center;
+}
+.dont .box {
+  height: 76px; display: grid; place-items: center; margin-bottom: 9px;
+  border-radius: 8px; background: var(--surface-2);
+}
+.dont figcaption { font-size: 12px; color: var(--soft); line-height: 1.45; }
+.dont figcaption b { display: block; color: var(--bad); font-size: 11px; font-family: var(--font-mono); margin-bottom: 2px; }
+
+.typespec { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.typespec:last-child { border-bottom: 0; }
+.typespec__label {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--dim); margin-bottom: 5px;
+}
+
+pre {
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6;
+  color: var(--text); margin: 14px 0;
+}
+
+/* ---------- toggle de tema ---------- */
+.themebtn {
+  position: fixed; right: 18px; top: 18px; z-index: 20;
+  border: 1px solid var(--line-2); background: var(--surface);
+  color: var(--soft); border-radius: 999px; padding: 7px 14px;
+  font-family: var(--font-mono); font-size: 11px; cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.themebtn:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .rail nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px; }
+  .rail nav .grp { grid-column: 1 / -1; }
+}
+
+/* ---------- impresión / PDF ---------- */
+@media print {
+  /* el papel es claro: se fuerza la paleta clara pase lo que pase */
+  :root, :root[data-theme="dark"] {
+    --bg: #ffffff; --bg-alt: #f6f2ea; --surface: #ffffff; --surface-2: #faf6ee;
+    --line: #e8e1d3; --line-2: #d8cdb8;
+    --text: #222222; --soft: #4a4a4a; --dim: #726d63;
+    --accent: #c48e47; --accent-ink: #976423; --accent-tint: #f4e8d4; --accent-hi: #f0d8a8;
+    --ok: #2f6b3f; --warn: #8a5a12; --bad: #9b2c2c;
+    --ok-tint: rgba(47,107,63,.10); --warn-tint: rgba(138,90,18,.12); --bad-tint: rgba(155,44,44,.09);
+    --shadow: none;
+  }
+  @page { size: A4; margin: 16mm 14mm 18mm; }
+  .rail, .themebtn { display: none !important; }
+  .shell { display: block; }
+  .wrap { max-width: none; padding: 0; }
+  body { font-size: 10.5pt; line-height: 1.5; background: var(--bg); color: var(--text); }
+
+  .masthead { padding: 0 0 18pt; break-after: page; }
+  .masthead h1 { font-size: 30pt; }
+  .masthead .lead { font-size: 12pt; }
+
+  section { break-before: page; padding: 0; }
+  section:first-of-type { break-before: avoid; }
+  h2 { font-size: 19pt; }
+  h3 { font-size: 12.5pt; margin-top: 16pt; }
+  h4 { margin-top: 13pt; }
+
+  /* nada se parte por la mitad */
+  .spec, .sw, .dont figure, .rule-ok, .rule-no, .note, .quote, pre, tr { break-inside: avoid; }
+  table { break-inside: auto; font-size: 9pt; }
+  thead { display: table-header-group; }
+  pre { font-size: 8pt; white-space: pre-wrap; }
+  .scroller { overflow: visible; }
+  table { min-width: 0; }
+
+  .bar { animation: none; transform: scaleX(1); }
+  a { color: var(--accent-ink); text-decoration: none; }
+  .swatches { grid-template-columns: repeat(4, 1fr); }
+  .dont { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar { animation: none; transform: scaleX(1); }
+  * { transition-duration: .01ms !important; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="iso" viewBox="257.72 237.71 193.22 193.22">
+    <g fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="354.33" cy="334.32" r="91.61" />
+      <line x1="388.79" y1="313.88" x2="355.21" y2="339.44" />
+      <polyline points="322.51,315.68 354.33,340.13 354.33,377.03" />
+      <circle cx="311.01" cy="307.63" r="12.32" />
+      <circle cx="397.65" cy="307.63" r="12.32" />
+      <circle cx="354.33" cy="384.88" r="12.32" />
+    </g>
+  </symbol>
+</svg>
+
+<button class="themebtn" id="themebtn" type="button">tema</button>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div class="rail__brand">
+      <svg style="color:var(--accent)" aria-hidden="true"><use href="#iso" /></svg>
+      <span class="rail__wordmark">favio<i>fm</i></span>
+    </div>
+    <div class="rail__sub">Manual de marca · v1</div>
+    <nav>
+      <a href="#p0"><b>00</b><span>Cómo usar este manual</span></a>
+      <div class="grp">Fundamento</div>
+      <a href="#p1"><b>01</b><span>La marca</span></a>
+      <a href="#p2"><b>02</b><span>Isotipo y lockup</span></a>
+      <div class="grp">Sistema</div>
+      <a href="#p3"><b>03</b><span>Color</span></a>
+      <a href="#p4"><b>04</b><span>Tipografía</span></a>
+      <a href="#p5"><b>05</b><span>Elementos</span></a>
+      <a href="#p6"><b>06</b><span>Imagen y motion</span></a>
+      <div class="grp">Lenguaje</div>
+      <a href="#p7"><b>07</b><span>Voz</span></a>
+      <div class="grp">Aplicación</div>
+      <a href="#p8"><b>08</b><span>Superficies</span></a>
+      <a href="#p9"><b>09</b><span>Otras marcas</span></a>
+      <div class="grp">Anexos</div>
+      <a href="#ax-a"><b>A</b><span>Brief portátil</span></a>
+      <a href="#ax-b"><b>B</b><span>Tokens</span></a>
+      <a href="#ax-c"><b>C</b><span>Archivos</span></a>
+      <a href="#ax-d"><b>D</b><span>Deuda</span></a>
+      <a href="#ax-e"><b>E</b><span>Arbitrajes</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <header class="masthead">
+      <div class="wrap">
+        <div class="bar"></div>
+        <div class="kicker">Manual de marca · versión 1 · 2026</div>
+        <h1>La marca de Favio Fernández, escrita.</h1>
+        <p class="lead">Este sistema ya existía. Vivía en el CSS, el HTML y el diccionario de idiomas del portafolio, pero nunca había sido fijado en ningún sitio. Esto lo fija.</p>
+        <div class="meta">
+          <span class="chip">Normativo</span>
+          <span class="chip">Derivado del sitio</span>
+          <span class="chip">10 partes · 5 anexos</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ 00 ============ -->
+    <section id="p0"><div class="wrap">
+      <div class="kicker">Parte 00</div>
+      <h2>Cómo usar este manual</h2>
+      <p>Este documento no describe: <strong>manda</strong>. Donde el manual y el sitio no coincidan, el que está equivocado es el sitio. Esa jerarquía es deliberada, y la razón es concreta: al escribir este manual se encontraron cinco contradicciones vivas en el portafolio. Un documento que se limitara a registrarlas no serviría para encargar una sola pieza de trabajo.</p>
+
+      <h3>Las tres reglas de método</h3>
+      <ul class="arrows">
+        <li><strong>El sitio es el corpus de evidencia, no la autoridad.</strong> Toda norma de aquí cita de dónde salió: archivo y línea, o pieza gráfica. Nada entró porque quedara bien.</li>
+        <li><strong>Donde el corpus se contradice, el manual arbitra y deja constancia.</strong> La contradicción no se borra: se resuelve, y el Anexo E registra qué se eligió y por qué.</li>
+        <li><strong>Toda divergencia entre el manual y el sitio es deuda del sitio.</strong> No es una excepción del manual. El Anexo D la lista con archivo y línea.</li>
+      </ul>
+
+      <div class="note">Corolario de mantenimiento, y es el punto más importante de todos: <strong>el manual nombra el token, no repite el valor.</strong> Los valores viven en un único <code>tokens.css</code> que consumen tanto el manual como el sitio. Un valor copiado a mano en dos sitios diverge; ya pasó una vez, y el Anexo E lo documenta.</div>
+
+      <h3>Ruta rápida</h3>
+      <div class="scroller"><table>
+        <tr><th>Si vas a…</th><th>Empezá por</th></tr>
+        <tr><td>Encargarle una pieza a un diseñador o a una imprenta</td><td>Parte 02 (usos incorrectos) + Anexo C (archivos)</td></tr>
+        <tr><td>Briefear a una IA</td><td><strong>Anexo A</strong>, entero. Está escrito para pegarse de una vez.</td></tr>
+        <tr><td>Producir vos mismo algo nuevo</td><td>Partes 03 a 07</td></tr>
+        <tr><td>Publicar en LinkedIn, GitHub o mandar el CV</td><td>Parte 08</td></tr>
+      </table></div>
+    </div></section>
+
+    <!-- ============ 01 ============ -->
+    <section id="p1"><div class="wrap">
+      <div class="kicker">Parte 01</div>
+      <h2>La marca</h2>
+      <p><strong>favio·fm es una persona, no una agencia.</strong> Todo lo que sigue debe leerse desde ahí: no hay equipo que alinear ni marca corporativa que proteger. El sistema existe para que una sola persona no tenga que volver a decidir lo mismo cada vez.</p>
+
+      <h3>La tensión que resuelve</h3>
+      <p>La marca no vende «servicios de producto». Vende una combinación poco común y específica: un Product Manager que <em>diseña el producto que gestiona</em>, y que no se detiene en el plan.</p>
+      <blockquote class="quote">No me quedo en el plan: lo construimos.<cite>i18n.js:110 · design.title</cite></blockquote>
+
+      <h3>La objeción, que es un activo</h3>
+      <p>Un perfil que abarca gerencia, diseño e ingeniería despierta siempre la misma sospecha: que no domina ninguna. La marca no la evita — la nombra primero y la desarma. Esta es la pieza estratégica más valiosa del discurso y no debe suavizarse ni eliminarse en ninguna adaptación.</p>
+      <blockquote class="quote">Dicen que tengo experiencia en muchas áreas. La verdad es más simple: llevo 10 años haciendo lo mismo (planificar, coordinar y entregar producto) en dominios distintos.<cite>i18n.js:80 · about.p1</cite></blockquote>
+
+      <h3>Los tres nodos</h3>
+      <p><strong>Producto · Diseño · Ingeniería.</strong> No son tres servicios en una lista: son el mismo concepto repetido en tres capas, y esa coherencia es lo que hace que el sistema se sostenga.</p>
+      <ul class="arrows">
+        <li>En el <strong>símbolo</strong>: tres nodos que convergen en un punto único.</li>
+        <li>En el <strong>discurso</strong>: «Conecto producto, diseño e ingeniería.»</li>
+        <li>En la <strong>práctica</strong>: define, diseña y entrega.</li>
+      </ul>
+
+      <h3>El descriptor</h3>
+      <div class="spec spec--plain">
+        <p class="mono" style="font-size:17px;color:var(--dim)">// <span style="color:var(--accent-ink)">define, diseña y entrega producto</span></p>
+        <div class="spec__cap">Descriptor oficial · mono · minúscula · siempre con el // delante</div>
+      </div>
+      <p>Es el único descriptor corto que tiene la marca. Nació en la imagen que se ve al compartir el enlace y durante un tiempo vivió <em>solo</em> ahí. Queda oficializado: el prefijo <code>//</code> lo ancla al lenguaje de comentarios de código que ya usan los kickers del sistema.</p>
+      <div class="rule-no"><b>Nunca</b>No forma parte del lockup. Acompaña al logo, nunca se integra a él ni se encierra con él en una caja.</div>
+
+      <h3>Procedencia</h3>
+      <p>La paleta y el símbolo no se inventaron para esta marca personal: <strong>se heredaron de MedicPC</strong>, la empresa de ingeniería electrónica que Favio fundó y cuya identidad diseñó él mismo. El ocre <code>#c48e47</code> y el <code>#222222</code> vienen de ahí.</p>
+      <p>Y el símbolo tiene un origen literal: un <strong>condensador electrolítico</strong> — el componente físico. De ahí el nombre interno, «condensador de flujos». Es el puente entre el Favio ingeniero electrónico y el Favio product manager, y por eso el símbolo no es decorativo: es autobiográfico.</p>
+      <div class="note">Dato histórico que conviene conservar: la cabecera del CSS declara <code>#939598</code> entre los colores oficiales de MedicPC. Ese color <strong>nunca existió como token</strong> y su rol lo cubre <code>--dim</code>. Se retira como color oficial, pero se deja registrado aquí porque forma parte de la historia — y porque es el caso testigo de por qué este manual es normativo.</div>
+    </div></section>
+
+    <!-- ============ 02 ============ -->
+    <section id="p2"><div class="wrap">
+      <div class="kicker">Parte 02</div>
+      <h2>Isotipo y lockup</h2>
+
+      <div class="spec">
+        <div class="row" style="align-items:center;justify-content:center;gap:44px;padding:14px 0">
+          <svg style="width:132px;height:132px;color:var(--accent)" aria-label="Isotipo favio·fm"><use href="#iso" /></svg>
+          <div class="lockup">
+            <svg style="width:38px;height:38px;color:var(--accent)" aria-hidden="true"><use href="#iso" /></svg>
+            <span style="font-size:30px">favio<i>fm</i></span>
+          </div>
+        </div>
+        <div class="spec__cap">Isotipo y lockup horizontal · las dos únicas construcciones autorizadas</div>
+      </div>
+
+      <h3>Geometría canónica</h3>
+      <p>El archivo SVG <strong>es la norma</strong>. Estas cifras están para verificar, no para redibujar: nadie va a reconstruir este logo a mano, y una retícula de construcción sobre un vector que ya existe sería puro teatro. Todas las unidades son del <code>viewBox</code> original.</p>
+      <div class="scroller"><table>
+        <tr><th>Elemento</th><th>Valor</th><th>Nota</th></tr>
+        <tr><td>viewBox</td><td><code>257.72 237.71 193.22 193.22</code></td><td>cuadrado</td></tr>
+        <tr><td>Centro</td><td class="num">354.33 · 334.32</td><td>—</td></tr>
+        <tr><td>Anillo</td><td class="num">r = 91.61 · ø 183.22</td><td>contorno, sin relleno</td></tr>
+        <tr><td>Nodos (3)</td><td class="num">r = 12.32 · ø 24.64</td><td>311.01/307.63 · 397.65/307.63 · 354.33/384.88</td></tr>
+        <tr><td>Hub</td><td class="num">354.33 · 340.13</td><td>punto de convergencia</td></tr>
+        <tr><td><strong>Proporción nodo : anillo</strong></td><td class="num"><strong>1 : 7,44</strong></td><td>invariante</td></tr>
+      </table></div>
+      <p>Los dos nodos superiores son simétricos respecto al eje vertical; el tercero está <strong>sobre el eje</strong>, abajo. Esa asimetría es semántica —marca la convergencia— y por eso el símbolo no se rota ni se refleja.</p>
+
+      <h3>Peso de trazo y tamaño óptico</h3>
+      <p>Esta regla ya existía en producción sin estar escrita: el favicon usa un trazo más grueso que el lockup sobre la misma geometría. Alguien lo engrosó para que aguantara el tamaño chico. Queda formalizada.</p>
+      <div class="scroller"><table>
+        <tr><th>Uso</th><th>stroke-width</th><th>% del ø del anillo</th></tr>
+        <tr><td>Normal — 24 px y más</td><td class="num">13</td><td class="num">7,10 %</td></tr>
+        <tr><td>Reforzado — por debajo de 24 px</td><td class="num">14</td><td class="num">7,64 %</td></tr>
+      </table></div>
+
+      <h3>Área de respeto</h3>
+      <p>El módulo natural del dibujo es el nodo, así que el aire se mide con él: <strong>un diámetro de nodo por los cuatro lados</strong> — 24,64 u, el 13,4 % del diámetro del anillo. Verificable a ojo sin instrumentos: <em>tiene que caber un nodo alrededor</em>.</p>
+      <div class="note">El <code>viewBox</code> original solo deja 5 u de aire por lado. Es un encuadre apretado, pensado para el favicon. Para cualquier otro uso, aplicar el área de respeto completa.</div>
+
+      <h3>Tamaños mínimos</h3>
+      <div class="scroller"><table>
+        <tr><th>Pieza</th><th>Pantalla</th><th>Impresión</th></tr>
+        <tr><td>Lockup completo</td><td class="num">17 px de cuerpo tipográfico</td><td class="num">8 mm de alto</td></tr>
+        <tr><td>Isotipo solo</td><td class="num">16 px</td><td class="num">5 mm</td></tr>
+      </table></div>
+      <p>Los dos valores de pantalla no son teóricos: son los que ya funcionan en producción — 22 px en la barra de navegación y 16 px en el favicon, este último legible gracias al trazo reforzado.</p>
+
+      <h3>El lockup</h3>
+      <ul class="arrows">
+        <li><strong>Todo en minúscula</strong>, en una sola palabra, sin espacio ni punto: <code>faviofm</code>.</li>
+        <li><strong>Partido por color</strong>: <code>favio</code> en <code>--text</code>, <code>fm</code> en <code>--accent-ink</code>.</li>
+        <li>Space Grotesk <strong>700</strong>, tracking <code>-.045em</code>. El apretado es constitutivo.</li>
+        <li>Isotipo a <strong>1,29×</strong> el cuerpo tipográfico; separación <strong>0,32×</strong> la altura del isotipo.</li>
+      </ul>
+
+      <h3>Variantes autorizadas</h3>
+      <div class="row" style="gap:18px;margin:16px 0">
+        <div style="text-align:center">
+          <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;place-items:center">
+            <svg style="width:54px;height:54px;color:#c48e47" aria-hidden="true"><use href="#iso" /></svg>
+          </div>
+          <div class="spec__cap" style="margin-top:7px">Ocre · por defecto</div>
+        </div>
+        <div style="text-align:center">
+          <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;place-items:center">
+            <svg style="width:54px;height:54px;color:#222222" aria-hidden="true"><use href="#iso" /></svg>
+          </div>
+          <div class="spec__cap" style="margin-top:7px">Tinta · una sola tinta</div>
+        </div>
+        <div style="text-align:center">
+          <div style="background:#1f1f22;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;place-items:center">
+            <svg style="width:54px;height:54px;color:#f5f4f1" aria-hidden="true"><use href="#iso" /></svg>
+          </div>
+          <div class="spec__cap" style="margin-top:7px">Blanco · sobre oscuro</div>
+        </div>
+      </div>
+
+      <div class="scroller"><table>
+        <tr><th>Variante</th><th>Blanco</th><th>Crema</th><th>Oscuro</th><th>Foto con velo</th></tr>
+        <tr><td>Ocre <code>--accent</code></td><td><span class="pill ok">sí</span></td><td><span class="pill ok">sí</span></td><td><span class="pill ok">sí</span></td><td><span class="pill warn">con reserva</span></td></tr>
+        <tr><td>Tinta <code>#222222</code></td><td><span class="pill ok">sí</span></td><td><span class="pill ok">sí</span></td><td><span class="pill bad">no</span></td><td><span class="pill bad">no</span></td></tr>
+        <tr><td>Blanco <code>#f5f4f1</code></td><td><span class="pill bad">no</span></td><td><span class="pill bad">no</span></td><td><span class="pill ok">sí</span></td><td><span class="pill ok">sí</span></td></tr>
+      </table></div>
+      <p><em>Con reserva</em> significa: solo si el velo garantiza contraste suficiente bajo el símbolo. Si hay duda, va la versión blanca.</p>
+
+      <h3>Usos incorrectos</h3>
+      <p>Cada prohibición sale de invertir una regla que ya rige. No son gustos.</p>
+      <div class="dont">
+        <figure><div class="box"><svg style="width:46px;height:46px;color:var(--accent);fill:var(--accent-tint)" aria-hidden="true"><use href="#iso" /></svg></div><figcaption><b>01 · no rellenar</b>El sistema entero es contorno puro.</figcaption></figure>
+        <figure><div class="box"><svg style="width:46px;height:46px;color:var(--accent);transform:rotate(32deg)" aria-hidden="true"><use href="#iso" /></svg></div><figcaption><b>02 · no rotar</b>El eje es semántico: marca la convergencia.</figcaption></figure>
+        <figure><div class="box"><svg style="width:70px;height:40px;color:var(--accent)" preserveAspectRatio="none" aria-hidden="true"><use href="#iso" /></svg></div><figcaption><b>03 · no deformar</b>La proporción 1:7,44 es invariante.</figcaption></figure>
+        <figure><div class="box"><svg style="width:46px;height:46px;color:var(--accent);filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))" aria-hidden="true"><use href="#iso" /></svg></div><figcaption><b>04 · sin sombra</b>Ni marco ni contorno. Rige igual que en el retrato.</figcaption></figure>
+        <figure><div class="box"><svg style="width:46px;height:46px;color:#8a8a8a" aria-hidden="true"><use href="#iso" /></svg></div><figcaption><b>05 · no gris</b>La escala de grises está prohibida en todo el sistema.</figcaption></figure>
+        <figure><div class="box"><span style="font-family:var(--font-display);font-weight:700;letter-spacing:-.045em;font-size:20px;color:var(--text)">FAVIO<span style="color:var(--accent-ink)">FM</span></span></div><figcaption><b>06 · no mayúsculas</b>El lockup es siempre minúscula.</figcaption></figure>
+        <figure><div class="box"><span style="font-family:var(--font-display);font-weight:700;letter-spacing:-.045em;font-size:20px;color:var(--text)">favio . <span style="color:var(--accent-ink)">fm</span></span></div><figcaption><b>07 · no separar</b>Ni espacio ni punto entre <code>favio</code> y <code>fm</code>.</figcaption></figure>
+        <figure><div class="box"><span style="font-family:Georgia,serif;font-weight:700;font-size:20px;color:var(--text)">favio<span style="color:var(--accent-ink)">fm</span></span></div><figcaption><b>08 · no sustituir la tipografía</b>El lockup es Space Grotesk 700 o no es.</figcaption></figure>
+        <figure><div class="box"><span style="color:var(--accent);font-size:15px;font-weight:600">texto en ocre</span></div><figcaption><b>09 · no <code>--accent</code> para texto</b>2,87:1 sobre blanco. Rompe AA.</figcaption></figure>
+        <figure><div class="box"><svg style="width:46px;height:46px" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linejoin="round"><use href="#iso" style="color:var(--accent)" /></g><circle cx="11" cy="11" r="5" fill="#3b7dd8" /></svg></div><figcaption><b>10 · no recolorear nodos</b>Los tres nodos comparten siempre un color.</figcaption></figure>
+      </div>
+    </div></section>
+
+    <!-- ============ 03 ============ -->
+    <section id="p3"><div class="wrap">
+      <div class="kicker">Parte 03</div>
+      <h2>Color</h2>
+      <p>La marca tiene <strong>un solo color</strong>: el ocre. Todo lo demás es superficie, línea y texto. Y el ocre existe en <strong>dos versiones que no son intercambiables</strong> — confundirlas es el error más fácil y más grave de todo el sistema.</p>
+
+      <div class="rule-ok"><b>La regla</b><code>--accent</code> es <strong>decorativo</strong>: barras, nodos, líneas, rellenos. <code>--accent-ink</code> es <strong>para texto</strong>. Nunca al revés.</div>
+
+      <h4>Acento</h4>
+      <div class="swatches">
+        <div class="sw"><div class="sw__chip" style="background:#c48e47"></div><div class="sw__body"><div class="sw__tok">--accent</div><div class="sw__hex">#c48e47</div><div class="sw__role">Decorativo. Barras, nodos, líneas, fills. <strong>Nunca texto.</strong></div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#976423"></div><div class="sw__body"><div class="sw__tok">--accent-ink</div><div class="sw__hex">#976423</div><div class="sw__role">El ocre que sí puede llevar texto. Cumple AA sobre blanco <em>y</em> sobre crema.</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#f4e8d4"></div><div class="sw__body"><div class="sw__tok">--accent-tint</div><div class="sw__hex">#f4e8d4</div><div class="sw__role">Relleno suave. Fondo de chip activo, hover.</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#f0d8a8"></div><div class="sw__body"><div class="sw__tok">--accent-hi</div><div class="sw__hex">#f0d8a8</div><div class="sw__role">Pulso de energía. Solo en el momento oscuro.</div></div></div>
+      </div>
+
+      <h4>Texto y superficie · tema claro</h4>
+      <div class="swatches">
+        <div class="sw"><div class="sw__chip" style="background:#222222"></div><div class="sw__body"><div class="sw__tok">--text</div><div class="sw__hex">#222222</div><div class="sw__role">Cuerpo y titulares.</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#4a4a4a"></div><div class="sw__body"><div class="sw__tok">--soft</div><div class="sw__hex">#4a4a4a</div><div class="sw__role">Texto secundario, leads.</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#726d63"></div><div class="sw__body"><div class="sw__tok">--dim</div><div class="sw__hex">#726d63</div><div class="sw__role">Terciario. Gris <em>cálido</em>, no neutro.</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#ffffff;box-shadow:inset 0 0 0 1px #e8e1d3"></div><div class="sw__body"><div class="sw__tok">--bg</div><div class="sw__hex">#ffffff</div><div class="sw__role">Fondo base.</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#f6f2ea"></div><div class="sw__body"><div class="sw__tok">--bg-alt</div><div class="sw__hex">#f6f2ea</div><div class="sw__role">Crema. Secciones alternas y pie.</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#e8e1d3"></div><div class="sw__body"><div class="sw__tok">--line</div><div class="sw__hex">#e8e1d3</div><div class="sw__role">Divisor por defecto. El token más usado del sistema.</div></div></div>
+      </div>
+
+      <h4>Tema oscuro</h4>
+      <p>No es un «modo»: es <strong>la mitad de la marca</strong>. La sección de cierre del sitio lo usa incluso cuando el resto está en claro. Todo lo que se produzca debe funcionar en los dos.</p>
+      <div class="swatches">
+        <div class="sw"><div class="sw__chip" style="background:#1f1f22"></div><div class="sw__body"><div class="sw__tok">--bg</div><div class="sw__hex">#1f1f22</div><div class="sw__role">Fondo oscuro.</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#26262a"></div><div class="sw__body"><div class="sw__tok">--surface</div><div class="sw__hex">#26262a</div><div class="sw__role">Tarjeta.</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#f5f4f1"></div><div class="sw__body"><div class="sw__tok">--text</div><div class="sw__hex">#f5f4f1</div><div class="sw__role">Blanco cálido, nunca puro.</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#d8b06a"></div><div class="sw__body"><div class="sw__tok">--accent</div><div class="sw__hex">#d8b06a</div><div class="sw__role">En oscuro, decorativo y texto <strong>convergen</strong> en este valor.</div></div></div>
+      </div>
+
+      <h3>Contraste medido</h3>
+      <p>Ratios calculados, no estimados.</p>
+      <div class="scroller"><table>
+        <tr><th>Texto</th><th>Sobre</th><th>Ratio</th><th>Nivel</th></tr>
+        <tr><td><code>--text</code></td><td>blanco</td><td class="num">15,91</td><td><span class="pill ok">AAA</span></td></tr>
+        <tr><td><code>--text</code></td><td>crema</td><td class="num">14,25</td><td><span class="pill ok">AAA</span></td></tr>
+        <tr><td><code>--soft</code></td><td>blanco</td><td class="num">8,86</td><td><span class="pill ok">AAA</span></td></tr>
+        <tr><td><code>--dim</code></td><td>blanco</td><td class="num">5,14</td><td><span class="pill ok">AA</span></td></tr>
+        <tr><td><code>--accent-ink</code></td><td>blanco</td><td class="num">5,04</td><td><span class="pill ok">AA</span></td></tr>
+        <tr><td><code>--accent-ink</code></td><td>crema</td><td class="num">4,52</td><td><span class="pill ok">AA</span></td></tr>
+        <tr><td><code>--accent</code></td><td>blanco</td><td class="num">2,87</td><td><span class="pill bad">falla</span></td></tr>
+        <tr><td><code>--accent</code></td><td>crema</td><td class="num">2,57</td><td><span class="pill bad">falla</span></td></tr>
+      </table></div>
+      <div class="note"><strong>Este token se corrigió al escribir el manual.</strong> Era <code>#986524</code> y daba 4,45 sobre el crema <code>--bg-alt</code> — por debajo de AA, pese a que el comentario del CSS afirmaba lo contrario. Y el crema es justamente el fondo de las secciones alternas y el pie. Se oscureció <strong>un solo paso</strong>, a <code>#976423</code>: pasa a 4,52 sobre crema y 5,04 sobre blanco, con un cambio de 1/255 por canal que es imperceptible a la vista. Registrado en el Anexo E.</div>
+
+      <h3>Proporción de uso</h3>
+      <p>El ocre es un <strong>acento, no una superficie</strong>. Si al entornar los ojos una pieza se lee «dorada», hay demasiado. El ocre aparece en la barrita, en los nodos, en los kickers, en las viñetas y en un CTA — y en poco más. El peso visual lo cargan el blanco, el crema y la tinta.</p>
+    </div></section>
+
+    <!-- ============ 04 ============ -->
+    <section id="p4"><div class="wrap">
+      <div class="kicker">Parte 04</div>
+      <h2>Tipografía</h2>
+      <p>Tres familias, tres trabajos que no se solapan.</p>
+
+      <div class="spec spec--plain">
+        <div class="typespec">
+          <div class="typespec__label">Space Grotesk · display · 500–700</div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:30px;letter-spacing:-.03em">Del problema a producción</div>
+          <p style="font-size:13.5px;color:var(--soft);margin-top:6px">Titulares, lockup, números de métrica. Tracking negativo siempre: de <code>-.045em</code> en el lockup a <code>-.02em</code> en títulos de sección.</p>
+        </div>
+        <div class="typespec">
+          <div class="typespec__label">Inter · cuerpo · 400–600</div>
+          <div style="font-size:16px;line-height:1.65;max-width:58ch">Entender el problema, definir el alcance y, con el equipo, llevar la solución a producción.</div>
+          <p style="font-size:13.5px;color:var(--soft);margin-top:6px">Todo el texto corrido. Interlínea 1,65. Ancho de lectura cerca de 65 caracteres.</p>
+        </div>
+        <div class="typespec">
+          <div class="typespec__label">JetBrains Mono · sistema · 400–500</div>
+          <div class="mono" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)">Trabajo seleccionado</div>
+          <p style="font-size:13.5px;color:var(--soft);margin-top:6px">Kickers, chips, etiquetas, métricas, pie. En mayúscula con tracking de <code>.08em</code> a <code>.14em</code>. Es la voz «de sistema» de la marca.</p>
+        </div>
+      </div>
+
+      <h3>Jerarquía por rol, no por escala fija</h3>
+      <p>Este manual <strong>no trae una tabla de tamaños en píxeles</strong>, y es deliberado. El sistema es fluido: los tamaños se definen con <code>clamp()</code> y cambian con el ancho de la pantalla. Una tabla de píxeles sería falsa desde el primer día y contradiría al propio sistema. Lo que se fija es el rol y la relación; los valores viven en el CSS.</p>
+      <div class="scroller"><table>
+        <tr><th>Rol</th><th>Familia</th><th>Tratamiento</th></tr>
+        <tr><td>Título de sección</td><td>Display 700</td><td>tracking −.025em, <code>text-wrap: balance</code>; la palabra enfatizada va en <code>&lt;em&gt;</code></td></tr>
+        <tr><td>Kicker</td><td>Mono 500</td><td>mayúscula, tracking .14em, <code>--accent-ink</code>, con la barrita encima</td></tr>
+        <tr><td>Lead</td><td>Body 400</td><td>mayor que el cuerpo, color <code>--soft</code></td></tr>
+        <tr><td>Cuerpo</td><td>Body 400</td><td>16 px, interlínea 1,65</td></tr>
+        <tr><td>Chip</td><td>Mono 400</td><td>11–13 px, <code>--accent-ink</code></td></tr>
+        <tr><td>Métrica</td><td>Display 700</td><td><code>tabular-nums</code>, con barra de 4×26 px a la izquierda</td></tr>
+      </table></div>
+
+      <h3>Cifras</h3>
+      <ul class="arrows">
+        <li><code>font-variant-numeric: tabular-nums</code> siempre que las cifras se alineen en columna.</li>
+        <li>La <strong>virgulilla es parte de la marca</strong>: <code>~30 %</code>, <code>~$50k → ~$30k</code>. No se redondea hacia arriba para que suene mejor.</li>
+        <li>El menos tipográfico <code>−</code> (U+2212), no el guion: <code>−40%</code>.</li>
+      </ul>
+
+      <h3>Puntuación de marca</h3>
+      <p>Este inventario <strong>no es decorativo: es constitutivo</strong>. Al corregir textos, el error típico es «simplificar» las rayas a guiones y los interpuntos a puntos. Eso degrada la marca.</p>
+      <div class="scroller"><table>
+        <tr><th>Signo</th><th>Uso</th><th>Ejemplo</th></tr>
+        <tr><td><code>·</code> interpunto</td><td>separador de nivel en kickers y etiquetas</td><td>EdTech · SaaS</td></tr>
+        <tr><td><code>—</code> raya</td><td>inciso en títulos</td><td>INAC — escala nacional</td></tr>
+        <tr><td><code>« »</code> angulares</td><td>cita y entrecomillado, también en inglés</td><td>«menos administración, más educación»</td></tr>
+        <tr><td><code>→</code> flecha</td><td>transformación; y como viñeta</td><td>5 roles → 1 producto</td></tr>
+        <tr><td><code>↗</code></td><td>enlace externo</td><td>LinkedIn ↗</td></tr>
+        <tr><td><code>//</code></td><td>prefijo del descriptor y de los pre-títulos</td><td>// el puente</td></tr>
+      </table></div>
+      <div class="rule-ok"><b>Codificación</b>Todo el copy vive en <code>i18n.js</code> en <strong>UTF-8 sin BOM</strong>. Guardar en otra codificación corrompe estos signos — que es exactamente lo que le pasó al sitio. Ver Anexo D.</div>
+    </div></section>
+
+    <!-- ============ 05 ============ -->
+    <section id="p5"><div class="wrap">
+      <div class="kicker">Parte 05</div>
+      <h2>Elementos del sistema</h2>
+      <p>La marca <strong>no tiene un set de iconos</strong>, y no se le va a fabricar uno: inventarlo sería violar la regla de derivación. Estos cinco elementos hacen ese trabajo — son los que vuelven reconocible una pieza aunque no lleve logo.</p>
+
+      <h3>1 · La barrita</h3>
+      <div class="spec"><div class="bar" style="animation-delay:0s"></div><div class="spec__cap">54 × 4 px · radio 2 · <code>--accent</code> · se dibuja de izquierda a derecha</div></div>
+      <p>Es el elemento más reconocible después del logo. Encabeza <strong>toda</strong> sección, sobre el kicker. Crece desde el borde izquierdo (<code>transform-origin: 0 50%</code>) en 0,7 s al entrar en pantalla. Variantes de la misma idea: 4×26 px en vertical junto a cada métrica, borde izquierdo de 3 px en citas y destacados, 2 px en la barra de progreso.</p>
+
+      <h3>2 · El chip píldora</h3>
+      <div class="spec"><span class="chip">EdTech · SaaS</span> <span class="chip">Ver caso →</span> <span class="chip">Hablemos</span><div class="spec__cap">radio 999 · borde <code>--line-2</code> · mono · <code>--accent-ink</code></div></div>
+      <p>Sirve para etiquetas, botones secundarios y el CTA de navegación. Al pasar el cursor: borde a <code>--accent</code> y fondo a <code>--accent-tint</code>.</p>
+
+      <h3>3 · La flecha como viñeta</h3>
+      <div class="spec"><ul class="arrows" style="margin:0"><li>Las listas de hechos no llevan punto: llevan flecha.</li><li>La flecha va en <code>--accent-ink</code>.</li></ul></div>
+
+      <h3>4 · El filo ocre</h3>
+      <div class="spec"><div class="note" style="margin:0">Borde izquierdo de 3 px en <code>--accent</code> con 18 px de sangrado. Para citas, destacados y notas al margen.</div></div>
+
+      <h3>5 · La cápsula mono</h3>
+      <div class="spec" style="background:#201913;border-color:rgba(255,255,255,.1)">
+        <span class="mono" style="font-size:11px;color:#eccf92;background:rgba(20,15,8,.62);backdrop-filter:blur(4px);border-radius:6px;padding:4px 9px">Confidencial · datos de ejemplo</span>
+        <div class="spec__cap" style="color:rgba(255,255,255,.45)">mono 10,5–11 px · <code>#eccf92</code> · fondo <code>rgba(20,15,8,.62)</code> · radio 6 · abajo a la izquierda</div>
+      </div>
+      <p>Es el recurso con el que la marca <strong>rotula imágenes</strong>. Y cumple una función ética, no solo gráfica: es la que declara cuándo unos datos son de ejemplo.</p>
+
+      <h3>Superficies</h3>
+      <div class="scroller"><table>
+        <tr><th>Radio</th><th>Se usa en</th></tr>
+        <tr><td><code>12 px</code> · <code>--radius</code></td><td>tarjetas pequeñas, cajas de imagen</td></tr>
+        <tr><td><code>18 px</code> · <code>--radius-lg</code></td><td>tarjetas grandes, paneles, modales</td></tr>
+        <tr><td><code>999 px</code></td><td>chips y botones píldora</td></tr>
+      </table></div>
+      <p>Una sombra única y difusa, cálida: <code>0 20px 50px -30px rgba(80,60,20,.28)</code>. Es una sombra de <em>elevación</em>, no un contorno: casi no se ve, y así debe ser.</p>
+      <div class="rule-no"><b>Cuidado</b>Borde, relleno, radio y sombra dicen «objeto separado». Gastarlos en todo aplana la jerarquía. Se levantan las piezas que lo necesitan, no todas.</div>
+    </div></section>
+
+    <!-- ============ 06 ============ -->
+    <section id="p6"><div class="wrap">
+      <div class="kicker">Parte 06</div>
+      <h2>Imagen y motion</h2>
+
+      <h3>El retrato</h3>
+      <ul class="arrows">
+        <li><strong>Recorte PNG con fondo transparente.</strong> Sin marco, sin sombra, sin borde y sin radio.</li>
+        <li>Se desvanece <strong>solo hacia abajo</strong>: <code>mask-image: linear-gradient(to bottom, #000 72%, transparent 99%)</code>. Los laterales y la parte superior quedan nítidos.</li>
+        <li>Hay <strong>dos oficiales</strong>, el mismo retrato con distinto tratamiento de bordes y luz: <code>favio-hero-light.png</code> para fondo claro y <code>favio-hero-dark.png</code> para oscuro.</li>
+      </ul>
+
+      <h3>Fotografía documental</h3>
+      <p>Obra real: tableros, racks, campo. Nunca banco de imágenes.</p>
+      <ul class="arrows">
+        <li>Filtro: <code>saturate(.85) contrast(1.02)</code>. Desaturación leve y micro-contraste — <strong>nunca escala de grises</strong>.</li>
+        <li>Velo ocre en multiply, que integra la foto a la paleta: <code>linear-gradient(160deg, rgba(196,142,71,.30), rgba(20,15,8,.34))</code>.</li>
+      </ul>
+
+      <h3>Capturas de producto: sin velo</h3>
+      <div class="rule-ok"><b>Regla</b>El velo ocre es lenguaje <strong>editorial</strong>. Aplicarlo a una captura de interfaz falsearía el producto que se muestra.</div>
+      <p>Esta regla ya existía implícita en el código pero nunca se había escrito, y conecta directamente con un principio que la marca sí tiene explícito:</p>
+      <blockquote class="quote">Degradar honesto: nunca datos inventados en pantalla.<cite>i18n.js:48 · cs1.d3</cite></blockquote>
+      <p>Si una captura lleva datos de ejemplo, se rotula con la cápsula mono. No se disimula.</p>
+
+      <h3>Motion</h3>
+      <p>En una marca cuyo soporte principal es una web, <strong>el comportamiento en el tiempo es identidad</strong> tanto como el color.</p>
+      <div class="scroller"><table>
+        <tr><th>Parámetro</th><th>Valor</th><th>Para</th></tr>
+        <tr><td>Curva</td><td><code>cubic-bezier(.22,.61,.36,1)</code></td><td>todo. Sale rápido y frena suave.</td></tr>
+        <tr><td>Estados</td><td class="num">0,2 s</td><td>hover, foco, color</td></tr>
+        <tr><td>Transformaciones</td><td class="num">0,5 s</td><td>escalas, desplazamientos</td></tr>
+        <tr><td>Revelados</td><td class="num">0,7 s</td><td>entrada en pantalla, la barrita</td></tr>
+      </table></div>
+      <div class="rule-no"><b>Nunca</b>Nada rebota. No hay <em>bounce</em>, ni <em>elastic</em>, ni sobreimpulso. La barrita <strong>se dibuja</strong>; no aparece de golpe ni salta.</div>
+      <p>Y todo movimiento respeta <code>prefers-reduced-motion</code>: si el visitante lo pide, el estado final se muestra sin transición.</p>
+    </div></section>
+
+    <!-- ============ 07 ============ -->
+    <section id="p7"><div class="wrap">
+      <div class="kicker">Parte 07</div>
+      <h2>Voz</h2>
+      <p>Esta es <strong>la sección más importante del manual</strong>. El sistema visual es replicable: cualquiera puede copiar un ocre. La voz no. Todas las citas de aquí existen literalmente en <code>i18n.js</code>.</p>
+
+      <h3>Principios</h3>
+
+      <h4>Primera persona, con reparto deliberado</h4>
+      <p>El <strong>yo</strong> para la responsabilidad; el <strong>nosotros</strong> para el resultado. No es modestia decorativa: es un reparto consistente en todo el sitio.</p>
+      <blockquote class="quote">defino el producto, lo diseño y, junto al equipo, lo llevamos a producción.<cite>work.sub</cite></blockquote>
+
+      <h4>Afirmación corta, dos puntos, concreción</h4>
+      <p>Es la figura retórica dominante de la marca. Aparece en títulos, en bullets y en párrafos.</p>
+      <blockquote class="quote">Multi-tenant: una instancia por sede, misma base.<cite>cs1 · decisiones</cite></blockquote>
+
+      <h4>Verbos de acción, no sustantivos de currículum</h4>
+      <p>Se dice <em>fundé, dirigí, diseñé, bajé, coordiné</em>. Nunca «responsable de», «encargado de», «participación en».</p>
+      <blockquote class="quote">Fundé la empresa, dirigí los proyectos y diseñé la marca.<cite>cs3 · MedicPC</cite></blockquote>
+
+      <h4>El jargón se usa, pero se glosa en la misma frase</h4>
+      <p>Ni se huye del término técnico ni se usa para impresionar: se explica y se sigue.</p>
+      <blockquote class="quote">Un BFF (backend-for-frontend) como capa única.<cite>i18n.js:135 · cs3.d1</cite></blockquote>
+
+      <h4>Desarmar la objeción antes de que se formule</h4>
+      <blockquote class="quote">Pasé de líneas industriales a un ERP educativo, pero en el fondo hago lo mismo: entender un problema y sacar el producto con el equipo. Cambia la industria, no mi manera de trabajar.<cite>i18n.js:73 · cs2.thread.text</cite></blockquote>
+
+      <h3>Lo que no se dice</h3>
+      <p>Estas prohibiciones no son de estilo: <strong>describen lo que el sitio real ya cumple</strong>. En todo el copy no hay un solo signo de exclamación ni un solo emoji.</p>
+      <div class="scroller"><table>
+        <tr><th>Prohibido</th><th>En su lugar</th></tr>
+        <tr><td>Superlativos y autoelogio — «experto líder», «el mejor»</td><td>El hecho, con su cifra. «Bajé el costo ~40%»</td></tr>
+        <tr><td>Adjetivos vacíos — «soluciones innovadoras»</td><td>«Productos <strong>reales</strong> que llevé del problema a producción»</td></tr>
+        <tr><td>Jargón corporativo — «sinergia», «disruptivo», «proactivo»</td><td>El verbo concreto de lo que se hizo</td></tr>
+        <tr><td>Exclamaciones y emojis</td><td>Nada. El punto basta.</td></tr>
+        <tr><td>Promesas de futuro — «transformaré tu…»</td><td>Pasado (lo hecho) o presente continuo («hoy está en producción»)</td></tr>
+        <tr><td>Cifras infladas o redondeadas al alza</td><td>La virgulilla y el rango: <code>~30 %</code>, <code>4.4/5</code></td></tr>
+        <tr><td>Eufemismos para tapar lo que no se puede mostrar</td><td>Decirlo: «Confidencial · datos de ejemplo»</td></tr>
+      </table></div>
+      <div class="note">El único adjetivo emocional que se permite el sitio entero no es de mérito, es de gratitud: <strong>«Tuve la dicha de crear la marca»</strong> <span class="mono" style="font-size:11px;color:var(--dim)">(i18n.js:77)</span>. Ese es el techo emocional de la marca.</div>
+
+      <h3>Hechos canónicos</h3>
+      <p>Datos que <strong>solo pueden decirse de una manera</strong>. Esta tabla existe para matar de raíz la inconsistencia que hoy tiene el sitio.</p>
+      <div class="scroller"><table>
+        <tr><th>Hecho</th><th>Forma canónica</th><th>Regla</th></tr>
+        <tr><td>Años de experiencia</td><td><strong>10+</strong> · «Diez años»</td><td>Año de origen <strong>2016</strong>. <strong>No se escribe a mano: se deriva.</strong></td></tr>
+        <tr><td>Permanencia en MedicPC</td><td>«7 años al frente»</td><td><span class="pill warn">no tocar</span> Es un hecho distinto y correcto. No debe caer en una corrección masiva de «7 → 10».</td></tr>
+        <tr><td>Nombre</td><td>Favio Fernández</td><td>Con tilde. El lockup <code>faviofm</code> va aparte y siempre en minúscula.</td></tr>
+        <tr><td>Rol</td><td>Product Manager</td><td>En inglés, sin traducir, también en el copy español.</td></tr>
+        <tr><td>Productos</td><td>SUMMA · Aura · Glik · MedicPC · INAC / RUTA</td><td>SUMMA en versalitas altas; Glik y Aura en capital inicial.</td></tr>
+      </table></div>
+      <div class="rule-ok"><b>La regla que sobrevive al tiempo</b>Fijar «10+» a mano solo arregla 2026. Lo que se fija es el <strong>año de origen</strong>, y la cifra se calcula. En 2027 dirá 11 sin que nadie toque un archivo.</div>
+
+      <h3>Anatomía de un caso</h3>
+      <p>La estructura ya probada, en cuatro bloques. Se respeta el orden: el problema antes que el rol, y el rol antes que las decisiones.</p>
+      <ul class="arrows">
+        <li><strong>El problema</strong> — qué estaba roto, en 2–3 frases. Sin culpar a nadie.</li>
+        <li><strong>Mi rol</strong> — qué hizo él, con verbos en primera persona.</li>
+        <li><strong>Decisiones</strong> — 3–5 bullets con flecha, cada uno en la figura «afirmación: concreción».</li>
+        <li><strong>El reto / El impacto</strong> — la cifra honesta, o la dificultad que queda abierta.</li>
+      </ul>
+
+      <h3>Bilingüe</h3>
+      <p>El español es canónico; el inglés se <strong>reconstruye</strong>, no se traduce literal.</p>
+      <div class="scroller"><table>
+        <tr><th>Español</th><th>Inglés</th><th>Por qué cambia</th></tr>
+        <tr><td>entregar · llevar a producción</td><td><em>ship</em></td><td>Es el verbo nativo de la industria en inglés.</td></tr>
+        <tr><td>Norte</td><td><em>North star</em></td><td>Término establecido en producto.</td></tr>
+        <tr><td>defino el alcance</td><td><em>I own the scope</em></td><td>El inglés admite reclamar propiedad donde el español sonaría arrogante.</td></tr>
+      </table></div>
+      <p>Las cifras, los nombres propios y las comillas angulares <code>« »</code> <strong>se mantienen literales en ambos idiomas</strong>.</p>
+    </div></section>
+
+    <!-- ============ 08 ============ -->
+    <section id="p8"><div class="wrap">
+      <div class="kicker">Parte 08</div>
+      <h2>Superficies</h2>
+      <p>No hay sección de papelería. Un PM independiente no imprime membrete, y un capítulo de tarjetas de visita en 2026 solo sirve para que el manual se sienta importante. Estas son las superficies reales.</p>
+
+      <h3>El sitio</h3>
+      <p>Es la pieza madre: todo lo demás deriva de ella. Contenedor de <code>1080 px</code>, navegación de <code>66 px</code> con fondo translúcido, y conmutador de tema claro/oscuro que el visitante controla.</p>
+
+      <h3>LinkedIn</h3>
+      <ul class="arrows">
+        <li><strong>Banner 1584 × 396 px.</strong> La foto de perfil tapa la esquina inferior izquierda: el contenido arranca a 430 px del borde y <strong>nada vive abajo a la izquierda</strong>.</li>
+        <li>El móvil recorta los costados. Todo lo que deba leerse se mantiene lejos de los bordes laterales.</li>
+        <li><strong>Avatar circular</strong>: se usa la variante con aire de un diámetro de nodo, que garantiza que el recorte no muerda el anillo.</li>
+      </ul>
+
+      <h3>CV en PDF</h3>
+      <p>Tipografías embebidas. Si no se pueden embeber, se aplica la cadena de degradación. Versión de una sola tinta disponible para impresión doméstica.</p>
+
+      <h3>GitHub y perfiles técnicos</h3>
+      <p>Avatar: isotipo en caja, variante con refuerzo de trazo. En README, el lockup va en su versión de una tinta para que funcione en los dos temas de GitHub.</p>
+
+      <h3>Imagen al compartir</h3>
+      <p>1200 × 630. Lockup ocre arriba, nombre en dos líneas en display, rol en ocre, y el descriptor <code>// define, diseña y entrega producto</code> en mono.</p>
+
+      <h3>Degradación</h3>
+      <p>La marca tiene que sobrevivir donde no controla nada. Estas reglas dicen qué se sacrifica primero.</p>
+      <div class="scroller"><table>
+        <tr><th>Falta</th><th>Qué hacer</th></tr>
+        <tr><td>Las tipografías de marca</td><td><code>system-ui</code>, ya declarado como reserva en los tres tokens. Se mantiene el tracking negativo del lockup.</td></tr>
+        <tr><td>El color</td><td>Variante de una tinta <code>#222222</code>. La jerarquía pasa a resolverse con peso y tamaño.</td></tr>
+        <tr><td>Espacio (avatar diminuto)</td><td>Isotipo solo, con trazo reforzado. <strong>El lockup no se achica por debajo de 17 px: se sustituye por el isotipo.</strong></td></tr>
+        <tr><td>Control del fondo</td><td>Variante en caja: blanca con tinta, u oscura con ocre.</td></tr>
+      </table></div>
+    </div></section>
+
+    <!-- ============ 09 ============ -->
+    <section id="p9"><div class="wrap">
+      <div class="kicker">Parte 09</div>
+      <h2>Convivencia con otras marcas</h2>
+      <p>No hay arquitectura de marca que definir: no existe una cartera de submarcas. Pero sí existe un problema práctico y cotidiano — la marca personal aparece constantemente junto a marcas ajenas: SUMMA, Glik, MedicPC, Aura, INAC.</p>
+      <ul class="arrows">
+        <li><strong>La marca del cliente manda en su propio territorio.</strong> En un caso de estudio, el protagonista es el producto; favio·fm es el autor, no el titular.</li>
+        <li><strong>MedicPC es el caso especial</strong>: él fundó la empresa y diseñó su identidad. Es la única marca de la que puede decir «tuve la dicha de crear la marca» — y de ahí viene su propia paleta.</li>
+        <li><strong>Los logos de terceros no se usan como adorno.</strong> El sitio lo resolvió a propósito: las herramientas (Figma, n8n, WordPress) se nombran <strong>en texto</strong>, nunca como una sopa de logos. Es una decisión de marca, no un descuido.</li>
+        <li><strong>Su logo no aparece</strong> en entregables que pertenecen al cliente: una interfaz de producto, un documento interno, un deck corporativo.</li>
+      </ul>
+    </div></section>
+
+    <!-- ============ ANEXO A ============ -->
+    <section id="ax-a"><div class="wrap">
+      <div class="kicker">Anexo A</div>
+      <h2>Brief portátil</h2>
+      <p>Una página autosuficiente, para <strong>copiar entera</strong> como contexto de una IA o como arranque de brief para un diseñador. Es el anexo de mayor uso real. Copia en <code>marca/brief.md</code>.</p>
+<pre>MARCA: favio·fm — Favio Fernández, Product Manager.
+Una persona, no una agencia.
+
+POSICIÓN
+Product Manager que diseña el producto que gestiona, y lo lleva
+a producción. 10+ años (origen 2016). Los años NO se escriben a
+mano: se derivan del año de origen.
+
+CONCEPTO
+Tres nodos que convergen: Producto · Diseño · Ingeniería.
+El símbolo es un "condensador de flujos", heredado de MedicPC
+(empresa que él fundó y cuya marca diseñó).
+
+DESCRIPTOR
+// define, diseña y entrega producto
+
+COLOR — el ocre tiene DOS versiones, no intercambiables:
+  #c48e47  --accent      DECORATIVO: barras, nodos, líneas. NUNCA texto (2,87:1).
+  #986524  --accent-ink  TEXTO sobre claro (4,97:1 en blanco).
+                         Sobre crema da 4,45 → solo 18px+.
+  #f4e8d4  --accent-tint relleno suave
+  #222222  --text    #4a4a4a --soft    #726d63 --dim (gris CÁLIDO)
+  #ffffff  --bg      #f6f2ea --bg-alt  #e8e1d3 --line
+OSCURO: bg #1f1f22 · text #f5f4f1 · accent #d8b06a (aquí decorativo
+y texto convergen). El tema oscuro es la mitad de la marca, no un modo.
+El ocre es ACENTO, no superficie: si la pieza se lee "dorada", sobra ocre.
+
+TIPOGRAFÍA
+  Space Grotesk 500-700 — titulares y lockup. Tracking NEGATIVO
+                          (-.045em lockup, -.02em títulos).
+  Inter 400-600         — cuerpo, interlínea 1.65, ~65 caracteres.
+  JetBrains Mono        — kickers, chips, etiquetas, métricas.
+                          MAYÚSCULA, tracking .08-.14em.
+
+LOGO
+Contorno puro, sin relleno. Anillo + 3 nodos. Proporción nodo:anillo
+1:7,44. Aire mínimo: un diámetro de nodo por lado. Mínimos: lockup
+17px de cuerpo, isotipo 16px (con trazo reforzado bajo 24px).
+Lockup: "favio" en --text + "fm" en --accent-ink, TODO MINÚSCULA,
+sin espacio ni punto.
+NO: rellenar, rotar, deformar, sombra, gris, mayúsculas, separar
+favio/fm, cambiar tipografía, recolorear nodos por separado.
+
+ELEMENTOS
+  Barrita 54×4px radio 2 en ocre, encabeza cada sección, se dibuja
+  de izquierda a derecha.
+  Chips píldora radio 999.
+  Viñetas: flecha → en --accent-ink, nunca puntos.
+  Filo ocre de 3px para destacados.
+  Radios: 12 / 18 / 999.
+
+IMAGEN
+  Retrato: recorte transparente, SIN marco/sombra/borde, se desvanece
+  solo hacia abajo (mask 72% → 99%).
+  Foto documental: saturate(.85) contrast(1.02), NUNCA gris.
+    Velo ocre multiply: linear-gradient(160deg, rgba(196,142,71,.30),
+    rgba(20,15,8,.34)).
+  Capturas de producto: SIN velo (falsearía el producto).
+
+MOTION
+  cubic-bezier(.22,.61,.36,1). Estados .2s · transformaciones .5s ·
+  revelados .7s. NADA REBOTA.
+
+VOZ
+  Primera persona. "Yo" para la responsabilidad ("Fundé", "Diseñé",
+  "Bajé el costo ~40%"), "nosotros" para el resultado ("lo llevamos
+  a producción").
+  Figura dominante: afirmación corta + dos puntos + concreción.
+    "No me quedo en el plan: lo construimos."
+  Jargón técnico SIEMPRE glosado en la misma frase:
+    "Un BFF (backend-for-frontend) como capa única."
+  Desarma objeciones antes de que se formulen.
+  Cifras honestas con ~ y rangos. Nunca redondear al alza.
+
+  PROHIBIDO: superlativos, autoelogio, adjetivos vacíos, jargón
+  corporativo (sinergia/disruptivo/proactivo), signos de exclamación,
+  emojis, promesas de futuro.
+
+  PUNTUACIÓN (constitutiva, no decorativa): · interpunto · — raya ·
+  « » angulares · → transformación · ↗ enlace externo · // prefijo.
+  UTF-8 sin BOM, siempre.</pre>
+    </div></section>
+
+    <!-- ============ ANEXO B ============ -->
+    <section id="ax-b"><div class="wrap">
+      <div class="kicker">Anexo B</div>
+      <h2>Tokens</h2>
+      <p>Fuente única de valores, en <code>marca/tokens.css</code> y <code>marca/tokens.json</code>. <strong>Generados desde <code>assets/css/styles.css</code></strong>, no transcritos a mano — un valor copiado en dos sitios diverge, y este manual existe en parte porque eso ya pasó.</p>
+      <ul class="arrows">
+        <li><code>tokens.css</code> — 24 tokens claros, 16 oscuros. Lo consumen el sitio y este manual.</li>
+        <li><code>tokens.json</code> — los mismos valores más <strong>la tabla de contraste calculada</strong>, para herramientas.</li>
+        <li><code>logo/geometria.json</code> — la geometría del isotipo, medida.</li>
+      </ul>
+      <div class="rule-ok"><b>Al cambiar un color</b>Se edita el CSS del sitio y se regeneran los tokens. <strong>Nunca al revés, y nunca los dos a mano.</strong></div>
+    </div></section>
+
+    <!-- ============ ANEXO C ============ -->
+    <section id="ax-c"><div class="wrap">
+      <div class="kicker">Anexo C</div>
+      <h2>Índice de archivos</h2>
+      <p>Dónde está cada cosa y, cuando hay variantes, <strong>cuál es la oficial</strong>.</p>
+      <div class="scroller"><table>
+        <tr><th>Archivo</th><th>Qué es</th></tr>
+        <tr><td><code>marca/logo/iso-{ocre,tinta,blanco}.svg</code></td><td>Isotipo, trazo normal (24 px y más)</td></tr>
+        <tr><td><code>marca/logo/iso-*-refuerzo.svg</code></td><td>Trazo reforzado, por debajo de 24 px</td></tr>
+        <tr><td><code>marca/logo/caja-blanca-tinta.svg</code></td><td>En caja clara. Patrón del favicon</td></tr>
+        <tr><td><code>marca/logo/caja-oscura-ocre.svg</code></td><td>En caja oscura</td></tr>
+        <tr><td><code>marca/logo/avatar-{ocre,tinta}.svg</code></td><td>Con área de respeto completa, para recorte circular</td></tr>
+        <tr><td><code>assets/img/favicon.svg</code></td><td>Favicon en producción. Traza en <code>#222222</code></td></tr>
+        <tr><td><code>assets/img/favio-hero-light.png</code></td><td><strong>Retrato oficial</strong>, fondo claro</td></tr>
+        <tr><td><code>assets/img/favio-hero-dark.png</code></td><td><strong>Retrato oficial</strong>, fondo oscuro</td></tr>
+        <tr><td><code>marca/build-tokens.py</code></td><td>Regenera los tokens desde el CSS del sitio</td></tr>
+        <tr><td><code>assets/img/og-image.png</code></td><td>Imagen al compartir, 1200×630</td></tr>
+        <tr><td><code>assets/img/work/condensador.png</code></td><td>Documento de procedencia del símbolo</td></tr>
+        <tr><td><code>assets/js/i18n.js</code></td><td><strong>Fuente canónica de todo el copy</strong></td></tr>
+        <tr><td><code>banner/linkedin.html</code></td><td>Generador del banner de LinkedIn</td></tr>
+      </table></div>
+    </div></section>
+
+    <!-- ============ ANEXO D ============ -->
+    <section id="ax-d"><div class="wrap">
+      <div class="kicker">Anexo D</div>
+      <h2>Deuda de aplicación</h2>
+      <p>Todo lo que el sitio no cumplía al escribirse este manual. <strong>Salvo la última, todas están aplicadas</strong> sobre el árbol de trabajo de <code>faviofm</code> y pendientes de commit.</p>
+
+      <h3>Saldado</h3>
+      <div class="scroller"><table>
+        <tr><th>Qué</th><th>Dónde</th><th>Estado</th></tr>
+        <tr><td>Años: <code>7+</code> → <code>10+</code></td><td><code>index.html:10</code> · <code>i18n.js:5</code> · <code>i18n.js:228</code> (EN)</td><td><span class="pill ok">aplicado</span></td></tr>
+        <tr><td>Años: <code>llevo 7</code> → <code>llevo 10</code></td><td><code>index.html:380</code></td><td><span class="pill ok">aplicado</span></td></tr>
+        <tr><td>Años: <code>Siete</code> → <code>Diez</code></td><td><code>index.html:397</code></td><td><span class="pill ok">aplicado</span></td></tr>
+        <tr><td><code>7 años al frente</code> (MedicPC)</td><td><code>i18n.js</code> · <code>cs2.c1</code></td><td><span class="pill warn">intacto a propósito</span></td></tr>
+        <tr><td>Mojibake del <code>&lt;title&gt;</code> y <code>og:title</code></td><td><code>index.html:8</code> · <code>:14</code></td><td><span class="pill ok">aplicado</span></td></tr>
+        <tr><td>Mojibake de separador: <strong>26 ocurrencias</strong></td><td><code>index.html</code> — <code>tl__org</code>, <code>alt</code>, <code>data-cap</code>, formación académica</td><td><span class="pill ok">aplicado</span></td></tr>
+        <tr><td>Contraste: <code>--accent-ink</code> <code>#986524</code> → <code>#976423</code></td><td><code>styles.css</code></td><td><span class="pill ok">aplicado</span></td></tr>
+        <tr><td>Hex huérfano del favicon <code>#1c1c1f</code> → <code>#222222</code></td><td><code>favicon.svg</code></td><td><span class="pill ok">aplicado</span></td></tr>
+        <tr><td>Deriva del filtro <code>saturate(.9)</code> → <code>.85</code></td><td><code>styles.css</code></td><td><span class="pill ok">aplicado</span></td></tr>
+        <tr><td><code>#939598</code> retirado de la cabecera del CSS</td><td><code>styles.css:4</code></td><td><span class="pill ok">aplicado</span></td></tr>
+        <tr><td>10 assets huérfanos retirados</td><td>5 logos · <code>board-2/3</code> · 3 variantes del hero</td><td><span class="pill ok">aplicado</span></td></tr>
+      </table></div>
+      <div class="note"><strong>El alcance real fue mayor que el auditado.</strong> La primera revisión encontró 5 ocurrencias; al barrer el archivo con un criterio sistemático aparecieron <strong>26</strong>: también en textos alternativos de imagen, en los pies de los certificados y en la formación académica. El criterio que las distingue de un paréntesis legítimo es simple y fiable: <strong>el mojibake lleva espacio a ambos lados</strong> (<code> ( </code>), mientras que un paréntesis real no lo lleva por dentro (<code>(2026)</code>, <code>(INAC)</code>).
+      <br><br>De las 26, <strong>23 eran interpuntos</strong> <code>·</code> y <strong>3 eran comas</strong>. Esa distinción no se adivinó: se resolvió consultando <code>i18n.js</code>, que estaba limpio y es la fuente canónica. Es exactamente el método que fija la Parte 00 — y el riesgo que evita: «simplificar» la puntuación al repararla la habría degradado.</div>
+
+      <h3>Pendiente</h3>
+      <div class="scroller"><table>
+        <tr><th>Qué</th><th>Por qué no se aplicó</th></tr>
+        <tr><td>Incorporar el descriptor <code>// define, diseña y entrega producto</code> al sitio</td><td><span class="pill warn">requiere mockup</span> No es una corrección: es un <strong>cambio de interfaz</strong>, y toda UI pasa primero por mockup y autorización explícita. Hoy el descriptor solo vive en la imagen de compartir.</td></tr>
+      </table></div>
+
+      <h3>Verificación</h3>
+      <ul class="arrows">
+        <li>Los tokens se <strong>regeneraron</strong> con <code>marca/build-tokens.py</code>, no se editaron a mano. El manual y el sitio siguen leyendo el mismo valor.</li>
+        <li>Los 10 assets se retiraron con <code>git rm</code> tras comprobar <strong>cero referencias</strong> en HTML, CSS, JS y en el generador del banner. Recuperables desde git.</li>
+        <li>Ningún cambio está commiteado: quedan en el árbol de trabajo para que los revises con <code>git diff</code>.</li>
+      </ul>
+    </div></section>
+
+    <!-- ============ ANEXO E ============ -->
+    <section id="ax-e"><div class="wrap">
+      <div class="kicker">Anexo E</div>
+      <h2>Registro de arbitrajes</h2>
+      <p>Qué se decidió, qué se descartó y por qué. Existe para que nadie —incluido Favio— reabra la misma discusión dentro de seis meses.</p>
+      <div class="scroller"><table>
+        <tr><th>Asunto</th><th>Se decidió</th><th>Por qué</th></tr>
+        <tr><td>Enfoque del manual</td><td>Normativo, con deuda registrada</td><td>Un manual descriptivo de este sitio sería incoherente por construcción: tendría que registrar cuatro cifras de años distintas. No serviría para encargar trabajo.</td></tr>
+        <tr><td>Años de experiencia</td><td>10+, origen 2016, derivado</td><td>Es lo que dicen el hero y la trayectoria. Fijar la cifra a mano solo arregla un año; fijar el origen lo arregla siempre.</td></tr>
+        <tr><td>Descriptor <code>//</code></td><td>Se oficializa</td><td>Es el único descriptor corto que existe, ya circula en público y su prefijo encaja con el lenguaje de los kickers. Retirarlo desperdiciaba el activo.</td></tr>
+        <tr><td>Tinta del isotipo</td><td><code>#222222</code>, no <code>#1c1c1f</code></td><td>Un hex sin token es el origen del problema <code>#939598</code>. Todo color de marca debe tener token.</td></tr>
+        <tr><td>Retrato oficial</td><td><code>-light</code> y <code>-dark</code></td><td>Son el par en uso y el único que cubre los dos temas. Las otras tres son versiones previas.</td></tr>
+        <tr><td>Filtro fotográfico</td><td><code>saturate(.85)</code></td><td>Es la regla original y la mayoritaria; el <code>.9</code> es deriva posterior, no decisión.</td></tr>
+        <tr><td><code>#939598</code></td><td>Se retira como oficial; se conserva en Procedencia</td><td>Nunca existió como token. Pero es un dato histórico real de la paleta MedicPC y esa herencia es parte de la marca.</td></tr>
+        <tr><td>Escala tipográfica en píxeles</td><td><span class="pill bad">no se produce</span></td><td>El sistema es <code>clamp()</code>. Una tabla de píxeles sería falsa el primer día y contradiría al sistema.</td></tr>
+        <tr><td>Retícula de reconstrucción del logo</td><td><span class="pill bad">no se produce</span></td><td>El SVG es la norma. Nadie va a redibujarlo a mano.</td></tr>
+        <tr><td>Set de iconos</td><td><span class="pill bad">no se produce</span></td><td>No existe. Fabricarlo violaría la regla de derivación. Los cinco elementos de la Parte 05 hacen ese trabajo.</td></tr>
+        <tr><td>Papelería y merchandising</td><td><span class="pill bad">no se produce</span></td><td>No hay uso real. Incluirlo solo serviría para que el manual se sienta importante.</td></tr>
+        <tr><td>Lockup vertical</td><td><span class="pill bad">no se produce</span></td><td>El caso cuadrado ya lo resuelve la variante en caja. Sería una pieza sin uso.</td></tr>
+      </table></div>
+
+      <div class="spec" style="margin-top:40px;text-align:center">
+        <div class="lockup" style="justify-content:center">
+          <svg style="width:26px;height:26px;color:var(--accent)" aria-hidden="true"><use href="#iso" /></svg>
+          <span style="font-size:20px">favio<i>fm</i></span>
+        </div>
+        <div class="spec__cap" style="margin-top:10px">Manual de marca · versión 1 · 2026 · derivado de <code>faviofm</code></div>
+      </div>
+    </div></section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themebtn');
+
+  function current() {
+    var set = root.getAttribute('data-theme');
+    if (set) return set;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function label() { btn.textContent = current() === 'dark' ? 'tema claro' : 'tema oscuro'; }
+
+  btn.addEventListener('click', function () {
+    root.setAttribute('data-theme', current() === 'dark' ? 'light' : 'dark');
+    label();
+  });
+  label();
+})();
+</script>

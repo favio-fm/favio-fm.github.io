@@ -1,0 +1,51 @@
+/* ============================================================
+   favio·fm — tokens de marca
+   GENERADO desde assets/css/styles.css por marca/build-tokens.py
+   No editar a mano: editar el CSS del sitio y regenerar.
+   ============================================================ */
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f6f2ea;
+  --surface: #ffffff;
+  --surface-2: #faf6ee;
+  --line: #e8e1d3;
+  --line-2: #d8cdb8;
+  --nav-bg: rgba(255,255,255,.78);
+  --nav-scrim: rgba(255,255,255,.92);
+  --text: #222222;
+  --soft: #4a4a4a;
+  --dim: #726d63;
+  --accent: #c48e47;
+  --accent-ink: #976423;
+  --accent-tint: #f4e8d4;
+  --accent-hi: #f0d8a8;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --maxw: 1080px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --nav-h: 66px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --shadow: 0 20px 50px -30px rgba(80,60,20,.28);
+}
+
+.dark, :root[data-theme="dark"] {
+  --bg: #1f1f22;
+  --bg-alt: #1f1f22;
+  --surface: #26262a;
+  --surface-2: #2b2b30;
+  --line: rgba(255,255,255,.12);
+  --line-2: rgba(255,255,255,.22);
+  --text: #f5f4f1;
+  --soft: #cfc9bd;
+  --dim: #97928a;
+  --accent: #d8b06a;
+  --accent-ink: #d8b06a;
+  --accent-tint: rgba(216,176,106,.14);
+  --accent-hi: #f6e6bf;
+  --nav-bg: rgba(31,31,34,.72);
+  --nav-scrim: rgba(31,31,34,.9);
+  --shadow: 0 20px 50px -30px rgba(0,0,0,.6);
+}
