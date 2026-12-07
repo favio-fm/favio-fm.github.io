@@ -444,3 +444,4 @@ ul { list-style: none; }
 .cert__name { font-weight: 600; font-size: 15px; }
 @media (max-width: 860px) { .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .forma .forma__list { grid-template-columns: 1fr; } }
+.office__sentado { position: absolute; pointer-events: none; image-rendering: auto; }

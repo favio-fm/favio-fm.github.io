@@ -28,7 +28,9 @@ def _modulo(nombre, archivo):
 kr = _modulo("kr", "kit-recortar.py")
 ek = _modulo("ek", "escena-kit.py")
 TW = ek.TW
-FAVIO = os.path.join(ROOT, "banner", "favio-hoja.png")  # Favio de traje azul (Codex); si no está, la lámina vieja
+FAVIO = os.path.join(ROOT, "banner", "favio-hoja.png")
+CLAUDE = os.path.join(ROOT, "banner", "claude-hoja.png")      # mascota de Claude (fan art), 8 poses como las láminas
+SENTADO = os.path.join(ROOT, "banner", "favio-sentado.png")   # Favio sentado: espaldas azul, roja, negra; de frente negra  # Favio de traje azul (Codex); si no está, la lámina vieja
 
 SW, SH = 1200, 680
 log = []
@@ -44,7 +46,9 @@ RET = 2  # las tiras se guardan al doble de su tamaño en pantalla
 
 def lamina(nombre, espejo):
     """Corta la lámina en 8 poses del mismo tamaño, con los pies en la misma línea."""
-    ruta = FAVIO if nombre == "favio" and os.path.exists(FAVIO) else os.path.join(ILU, nombre + ".jpg")
+    ruta = {"favio": FAVIO, "claude": CLAUDE}.get(nombre)
+    if not ruta or not os.path.exists(ruta):
+        ruta = os.path.join(ILU, nombre + ".jpg")
     im = Image.open(ruta).convert("RGB")
     W, H = im.size
     cw, ch = W / 4, H / 2
@@ -171,7 +175,7 @@ def libres():
 def main():
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):  # capas de la versión anterior
-        if f.startswith("tapa-"):
+        if f.startswith("tapa-") or f.startswith("sentado-"):
             os.remove(os.path.join(OUT, f))
     fondo, o = lienzo_vacio()
     ek.piso(fondo, o, NI, NJ, "baldosa")
@@ -239,9 +243,9 @@ def main():
     alto = 1.0 * tws
     laminas = json.load(io.open(os.path.join(ILU, "mapa.json"), encoding="utf-8"))["personajes"]["laminas"]
     pjs = {}
-    for c in list(NOMBRES) + ["favio"]:
+    for c in list(NOMBRES) + ["favio", "claude"]:
         cel, fig, cx = lamina(c, laminas.get(c, {}).get("espejo", []))
-        k = alto / fig
+        k = (0.45 if c == "claude" else 1.0) * alto / fig
         fw, fh = round(cel[0].width * k), round(cel[0].height * k)
         tira = Image.new("RGBA", (fw * RET * 8, fh * RET), (0, 0, 0, 0))
         for i, im in enumerate(cel):
@@ -250,29 +254,42 @@ def main():
         pjs[c] = {"fw": fw, "fh": fh, "ax": round(cx * k, 1)}
         log.append("pj %s %dx%d" % (c, fw, fh))
 
-    # la mascota de Claude (fan art): de frente y de espaldas, en el mismo formato de 8 poses
-    fr = Image.open(os.path.join(ROOT, "assets", "img", "kit", "iso-claude-frente.png")).convert("RGBA").transpose(Image.FLIP_LEFT_RIGHT)
-    es = Image.open(os.path.join(ROOT, "assets", "img", "kit", "iso-claude-espalda.png")).convert("RGBA")
-    altoC = 0.42 * tws
-    def a_alto(im):
-        im = im.crop(im.getbbox()); return im.resize((max(1, round(im.width * altoC / im.height)), round(altoC)), Image.LANCZOS)
-    fr, es = a_alto(fr), a_alto(es)
-    cw = max(fr.width, es.width)
-    def celda(im):
-        c = Image.new("RGBA", (cw, round(altoC)), (0, 0, 0, 0)); c.paste(im, ((cw - im.width) // 2, 0)); return c
-    poses = [fr, fr, fr, es, fr, fr, es, es]
-    tira = Image.new("RGBA", (cw * RET * 8, round(altoC) * RET), (0, 0, 0, 0))
-    for k, im in enumerate(poses):
-        tira.paste(celda(im).resize((cw * RET, round(altoC) * RET), Image.LANCZOS), (k * cw * RET, 0))
-    tira.save(os.path.join(OUT, "pj-claude.webp"), "WEBP", quality=90, method=6)
-    pjs["claude"] = {"fw": cw, "fh": round(altoC), "ax": cw / 2}
-
     # sillas donde Favio se puede sentar: centro, hacia dónde mira quien se sienta y su capa
+    # Favio sentado: el dibujo trae su propia silla; se escala para que las ruedas coincidan con las de la
+    # silla del mueble y en el juego reemplaza a esa capa mientras está sentado
+    def base(im):  # centro y ancho de las ruedas: la franja de abajo de la figura
+        al = im.split()[3]; bb = al.getbbox(); h = bb[3] - bb[1]
+        fr = al.crop((bb[0], bb[3] - max(2, round(h * 0.12)), bb[2], bb[3])).getbbox()
+        return bb, bb[0] + fr[0], bb[0] + fr[2]
+    sentados = []
+    if os.path.exists(SENTADO):
+        hoja = Image.open(SENTADO).convert("RGB"); cw4 = hoja.width / 4
+        for k in range(4):
+            c = kr.llave(hoja.crop((round(k * cw4), 0, round((k + 1) * cw4), hoja.height)))
+            sentados.append(c.crop(c.getbbox()))
+    TIPO = {"silla-azul-espalda": 0, "silla-roja-espalda": 1, "silla-negra-espalda": 2, "silla-negra": 3}
+    def sentar(n, pz):
+        lz = capas[n][0]
+        bb, x0, x1 = base(lz)
+        im = sentados[TIPO[pz]]
+        _, s0, s1 = base(im)
+        k = (x1 - x0) * s / (s1 - s0)  # px del escenario por px del dibujo
+        w, h = round(im.width * k), round(im.height * k)
+        nombre = "sentado-%d" % n
+        im.resize((w * RET, h * RET), Image.LANCZOS).save(os.path.join(OUT, nombre + ".webp"), "WEBP", quality=88, method=6)
+        cx = X((x0 + x1) / 2)  # centro de las ruedas de la silla
+        left = cx - ((s0 + s1) / 2) * k
+        top = Y(bb[3]) - h
+        return {"img": nombre, "box": [round(left, 1), round(top, 1), w, h]}
+
     sillas = []
     for n, (pz, i, j, a, b, _) in enumerate(MUEBLES):
         if pz.startswith("silla"):
-            sillas.append({"pt": P(i + a / 2, j + b / 2), "cas": [int(i + a / 2), int(j + b / 2)],
-                           "espalda": "espalda" in pz, "z": tapas[n][0]})
+            si = {"pt": P(i + a / 2, j + b / 2), "cas": [int(i + a / 2), int(j + b / 2)],
+                  "espalda": "espalda" in pz, "z": tapas[n][0], "n": n}
+            if sentados:
+                si.update(sentar(n, pz))
+            sillas.append(si)
 
     agentes = {}
     for c, (donde, mira) in PUESTOS.items():

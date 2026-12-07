@@ -370,10 +370,26 @@
 
     // --- sentarse: clic en una silla; Favio llega a la baldosa de al lado y se sienta ---
     function poseSentado(pj) {
-      var si = pj.sentado, f = si.espalda ? 3 : 2;
-      pose(pj, f, si.pt[0], si.pt[1] + pj.p.fh * 0.3, false);
-      pj.el.style.clipPath = "inset(0 0 36% 0)"; // de la cintura para abajo lo tapa la silla
-      pj.el.style.zIndex = String(si.espalda ? si.z - 1 : si.z + 1);
+      var si = pj.sentado;
+      if (si.img && !si.el) { // la silla del mueble se cambia por el dibujo de Favio sentado en ella
+        var t = stage.querySelectorAll(".office__tapa")[si.n];
+        si.el = document.createElement("img");
+        si.el.className = "office__sentado"; si.el.alt = ""; si.el.draggable = false;
+        si.el.src = (EN ? "../" : "") + "assets/img/oficina/" + si.img + ".webp";
+        si.el.style.cssText = "left:" + si.box[0] + "px;top:" + si.box[1] + "px;width:" + si.box[2] + "px;height:" + si.box[3] + "px;z-index:" + si.z;
+        stage.appendChild(si.el);
+        if (t) t.style.visibility = "hidden";
+        pj.el.style.visibility = "hidden";
+      }
+      if (!si.img) pose(pj, si.espalda ? 3 : 2, si.pt[0], si.pt[1], false);
+    }
+    function levantarse(pj) {
+      var si = pj.sentado; pj.sentado = null;
+      if (si && si.el) {
+        var t = stage.querySelectorAll(".office__tapa")[si.n];
+        if (t) t.style.visibility = ""; si.el.remove(); si.el = null;
+      }
+      pj.el.style.visibility = ""; pj.el.style.clipPath = "";
     }
     function sillaEn(x, y) {
       var mejor = null, md = 1e9;
@@ -412,7 +428,7 @@
       if (!cand.length) return;
       var a = cand[Math.floor(Math.random() * cand.length)], c = junto(a, mascota);
       if (c) ir(mascota, c, function () {
-        mirarA(mascota, a);
+        mirarA(mascota, a); mascota.teclea = 2.6; // saca la laptop y le echa una mano
         var ch = document.createElement("span"); ch.className = "office__chispa"; ch.textContent = "✦";
         ch.style.left = mascota.x + "px"; ch.style.top = (mascota.y - mascota.p.fh - 4) + "px";
         stage.appendChild(ch); setTimeout(function () { ch.remove(); }, 1400);
@@ -425,7 +441,7 @@
     function mover(pj, dt) {
       if (pj.sentado) {
         if (!pj.ruta.length) { poseSentado(pj); return; }
-        pj.sentado = null; pj.el.style.clipPath = "";
+        levantarse(pj);
       }
       if (pj.ruta.length && !pj.sig) { // en su baldosa: antes de dar el paso, mira si la siguiente está libre
         var k = pj.ruta[0].join(",");
@@ -450,8 +466,11 @@
         if (Math.abs(dy) > 0.5) pj.frente = dy > 0;
         if (Math.abs(dx) > 0.5) pj.flip = pj.frente ? dx < 0 : dx > 0;
         pj.t += dt;
-        var n = Math.floor(pj.t / 0.13) % 4, rebote = pj === mascota ? -Math.abs(Math.sin(pj.t * 9)) * 5 : n % 2 ? -1.5 : 0;
+        var n = Math.floor(pj.t / 0.13) % 4, rebote = n % 2 ? (pj === mascota ? -2.5 : -1.5) : 0;
         pose(pj, (pj.frente ? CICLO_F : CICLO_E)[n], pj.x, pj.y + rebote, pj.flip);
+      } else if (pj.teclea > 0) {
+        pj.teclea -= dt; pj.t += dt;
+        pose(pj, Math.floor(pj.t / 0.2) % 2, pj.x, pj.y, pj.flip);
       } else pose(pj, pj.frente ? 2 : 3, pj.x, pj.y, pj.flip);
       if (pj.conTag) { tag.style.left = pj.x + "px"; tag.style.top = (pj.y + 4) + "px"; }
     }
